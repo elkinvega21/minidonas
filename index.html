@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DONAS &amp; CONOS DELUXE — Diplomado Digital de Repostería Rentable | $15.000 COP</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#141414',
+            cocoa: '#3B231A',
+            sand: '#FAF7F4',
+            sandDark: '#F4EFEA',
+            blush: '#EED6D3',
+            roseMuted: '#C97B8B',
+            stoneLine: '#E6DFD8',
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(20, 20, 20, 0.06)',
+            soft: '0 10px 30px -10px rgba(20, 20, 20, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #141414;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .page-view {
+      animation: viewReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes viewReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 1400px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-plus {
+      transform: rotate(45deg);
+    }
+
+    .ba-container {
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-after-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ba-handle-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Ocultar scrollbar en carrusel móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-obsidian selection:bg-blush selection:text-obsidian">
+
+  <!-- =====================================================================
+       ANNOUNCEMENT BAR ROTATIVA (LIMPIA EN 1 LÍNEA)
+       ===================================================================== -->
+  <div class="bg-obsidian text-white text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase py-2 px-3 text-center relative z-50">
+    <p id="announcement-text" class="transition-opacity duration-300 truncate">
+      75% OFF HOY • DE $60.000 A SOLO $15.000 COP
+    </p>
+  </div>
+
+  <!-- =====================================================================
+       HEADER FIJO MINIMALISTA (SIN DESBORDAMIENTO EN MÓVIL)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stoneLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-20 flex items-center justify-between gap-2">
+
+      <!-- Logo -->
+      <button onclick="switchPage('home')" class="text-left focus:outline-none group shrink-0">
+        <span class="block text-sm sm:text-lg font-extrabold tracking-[0.14em] text-obsidian uppercase leading-none">
+          DONAS <span class="font-serif italic font-normal text-cocoa lowercase tracking-normal">&amp;</span> CONOS
+        </span>
+        <span class="block text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] text-neutral-500 uppercase mt-0.5">
+          DELUXE • DIPLOMADO ONLINE
+        </span>
+      </button>
+
+      <!-- Navegación Central Desktop -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 text-xs font-semibold tracking-[0.1em] uppercase">
+        <button
+          id="nav-desktop-home"
+          onclick="switchPage('home')"
+          class="nav-link relative py-1 text-obsidian border-b-2 border-obsidian transition-colors">
+          Oferta Principal
+        </button>
+        <button
+          id="nav-desktop-syllabus"
+          onclick="switchPage('syllabus')"
+          class="nav-link relative py-1 text-neutral-500 hover:text-obsidian border-b-2 border-transparent transition-colors">
+          Temario &amp; Bonos (13)
+        </button>
+        <button onclick="goToSection('videos-muestra')" class="text-neutral-500 hover:text-obsidian transition-colors">
+          Videos (3)
+        </button>
+        <button onclick="goToSection('comunidad-resenas')" class="text-neutral-500 hover:text-obsidian transition-colors">
+          Testimonios (4.9★)
+        </button>
+      </nav>
+
+      <!-- Buscador rápido + Bolsa + CTA (CTA oculto en móvil porque ya existe la barra inferior fija) -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          onclick="openQuickSearch()"
+          title="Buscar receta o módulo"
+          class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-stoneLine hover:border-obsidian text-xs font-semibold text-neutral-600 hover:text-obsidian transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+          <span class="hidden xl:inline text-[11px] uppercase tracking-wider">Buscar receta</span>
+        </button>
+
+        <button
+          onclick="openCartDrawer()"
+          aria-label="Abrir bolsa de compra"
+          class="relative inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full border border-stoneLine hover:border-obsidian text-xs font-semibold transition-colors">
+          <svg class="w-4 h-4 text-obsidian" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+          </svg>
+          <span class="tracking-wider uppercase text-[11px]">Pack</span>
+          <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-obsidian text-white text-[10px] font-bold flex items-center justify-center">1</span>
+        </button>
+
+        <button
+          onclick="handleDirectPurchase()"
+          class="hidden sm:inline-flex bg-obsidian hover:bg-cocoa active:scale-[0.99] text-white text-xs font-extrabold tracking-[0.08em] uppercase px-5 py-3 rounded-full transition-all shadow-sm whitespace-nowrap">
+          Comprar $15.000
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra secundaria móvil limpia en 1 sola línea -->
+    <div class="lg:hidden border-t border-stoneLine bg-sand px-4 py-2 flex items-center justify-center gap-2">
+      <button
+        id="nav-mobile-home"
+        onclick="switchPage('home')"
+        class="flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider bg-obsidian text-white transition-all whitespace-nowrap">
+        1. Oferta
+      </button>
+      <button
+        id="nav-mobile-syllabus"
+        onclick="switchPage('syllabus')"
+        class="flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-neutral-700 border border-stoneLine transition-all whitespace-nowrap">
+        2. Temario (13)
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PÁGINA 1: INICIO, OFERTA IRRESISTIBLE, VIDEOS Y PRUEBA SOCIAL
+       ===================================================================== -->
+  <main id="page-home" class="page-view">
+
+    <!-- 1. HERO DIVIDIDO LIMPIO Y AIREADO (PRODUCTO PRIMERO EN CELULAR) -->
+    <section class="bg-sand border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+
+          <!-- Columna Izquierda (Texto + Oferta + CTA organizados con jerarquía clara) -->
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5 order-2 lg:order-1 text-center lg:text-left">
+            <div class="hidden sm:inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-cocoa">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span>ACCESO INMEDIATO • PAGO ÚNICO DE POR VIDA</span>
+            </div>
+
+            <div class="space-y-2 sm:space-y-3">
+              <h1 class="text-[1.4rem] sm:text-5xl xl:text-[3.2rem] font-extrabold tracking-[-0.02em] text-obsidian uppercase leading-[1.12]">
+                APRENDE A HACER Y VENDER MINI DONAS &amp; CONOS DESDE CASA
+              </h1>
+              <p class="font-serif italic text-[15px] sm:text-2xl text-cocoa leading-snug sm:leading-relaxed max-w-xl mx-auto lg:mx-0">
+                Recetas exactas en gramos que quedan esponjosas a la primera, para ganar desde tu primera bandeja.
+              </p>
+            </div>
+
+            <!-- Bloque de Oferta Organizado -->
+            <div class="bg-white border border-stoneLine rounded-2xl p-4 sm:p-5 shadow-soft max-w-lg mx-auto lg:mx-0 space-y-2.5">
+              <div class="flex items-center justify-center lg:justify-start gap-2.5 flex-wrap">
+                <span class="text-2xl sm:text-3xl font-extrabold text-obsidian">$15.000 COP</span>
+                <span class="text-sm text-neutral-400 line-through font-semibold">$60.000</span>
+                <span class="bg-blush text-obsidian text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                  75% OFF HOY
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-xs font-medium text-neutral-600 border-t border-stoneLine/70 pt-2">
+                13 Módulos &nbsp;•&nbsp; 3 Videos HD &nbsp;•&nbsp; 4 Bonos &nbsp;•&nbsp; Excel de Costos
+              </p>
+            </div>
+
+            <!-- CTA Principal en 1 sola línea + enlace secundario limpio -->
+            <div class="space-y-3 pt-0.5 max-w-lg mx-auto lg:mx-0">
+              <button
+                onclick="handleDirectPurchase()"
+                class="w-full sm:w-auto min-h-[50px] sm:min-h-[54px] bg-obsidian hover:bg-cocoa active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold tracking-[0.08em] uppercase px-7 py-3.5 sm:py-4 rounded-full transition-all shadow-editorial text-center whitespace-nowrap">
+                COMPRAR CURSO — $15.000 →
+              </button>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-between gap-1.5 sm:gap-4 text-xs">
+                <span class="text-neutral-500">Pago seguro • Nequi, PSE y Tarjetas</span>
+                <button
+                  onclick="switchPage('syllabus')"
+                  class="font-bold text-obsidian underline underline-offset-4 hover:text-cocoa transition-colors whitespace-nowrap">
+                  Ver los 13 módulos y recetas →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Visual del Producto (Primero en Celular para enganchar de una) -->
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="relative">
+              <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-sandDark border border-stoneLine shadow-editorial aspect-[16/10] sm:aspect-[4/3]">
+                <img
+                  src="assets/hero-donas.png"
+                  onerror="this.onerror=null;this.src=generateDeluxeHeroSVG();"
+                  alt="Emprendedora sosteniendo caja rosa con mini donas glaseadas gourmet"
+                  class="w-full h-full object-cover object-center sm:object-top hover:scale-[1.03] transition-transform duration-700"
+                />
+                <div class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 backdrop-blur-sm px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-stoneLine text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase text-obsidian shadow-sm">
+                  4.9 ★ +340 Alumnas
+                </div>
+                <div class="sm:hidden absolute bottom-3 right-3 bg-obsidian/90 text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase">
+                  Acceso de por vida
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CINTA MARQUEE INFINITA -->
+    <div aria-hidden="true" class="bg-obsidian text-white py-3.5 overflow-hidden border-b border-obsidian">
+      <div class="animate-marquee flex items-center gap-8 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase whitespace-nowrap">
+        <span>RECETAS EXACTAS EN GRAMOS</span>
+        <span class="text-blush">•</span>
+        <span>RECUPERAS TU INVERSIÓN EN LA 1RA CAJA</span>
+        <span class="text-blush">•</span>
+        <span>CONOS TRUFADOS GOURMET</span>
+        <span class="text-blush">•</span>
+        <span>CALCULADORA DE COSTOS EXCEL</span>
+        <span class="text-blush">•</span>
+        <span>CERTIFICADO INCLUIDO</span>
+        <span class="text-blush">•</span>
+        <span>RECETAS EXACTAS EN GRAMOS</span>
+        <span class="text-blush">•</span>
+        <span>RECUPERAS TU INVERSIÓN EN LA 1RA CAJA</span>
+        <span class="text-blush">•</span>
+        <span>CONOS TRUFADOS GOURMET</span>
+        <span class="text-blush">•</span>
+        <span>CALCULADORA DE COSTOS EXCEL</span>
+        <span class="text-blush">•</span>
+        <span>CERTIFICADO INCLUIDO</span>
+        <span class="text-blush">•</span>
+      </div>
+    </div>
+
+    <!-- 3. VITRINAS DE PRODUCTO & BONOS (CON IMÁGENES EDITORIALES COHERENTES) -->
+    <section class="py-12 sm:py-24 px-4 sm:px-8 bg-white border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8 sm:mb-12">
+          <div>
+            <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block mb-1.5">
+              TODO LO QUE DESBLOQUEAS CON UN SOLO PAGO DE $15.000 COP
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-obsidian uppercase">
+              TU PACK DELUXE + 4 BONOS GRATIS HOY
+            </h2>
+          </div>
+          <p class="font-serif italic text-base sm:text-xl text-cocoa">
+            Toca cualquier tarjeta para ver las recetas reales por dentro.
+          </p>
+        </div>
+
+        <!-- Grid de 4 Tarjetas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+          <!-- Tarjeta 1: Ebook Principal (Portada Editorial Única) -->
+          <article class="group bg-sand rounded-3xl border border-stoneLine overflow-hidden flex flex-col justify-between hover:shadow-editorial transition-all duration-300">
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-sandDark flex items-center justify-center p-4">
+                <div class="w-full h-full rounded-2xl bg-obsidian text-white p-5 flex flex-col justify-between shadow-soft">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[9px] font-bold uppercase tracking-widest bg-blush text-obsidian px-2.5 py-0.5 rounded-full">PDF PRINCIPAL</span>
+                    <span class="font-serif italic text-xs text-blush">Edición Deluxe</span>
+                  </div>
+                  <div>
+                    <p class="text-base font-extrabold uppercase leading-tight tracking-tight">Donas &amp; Conos Deluxe</p>
+                    <p class="text-[11px] text-neutral-300 mt-1.5">Fritas, 16 Horneadas, 6 en Máquina, 9 Glaseados y Conos Trufados.</p>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold text-blush uppercase tracking-wider pt-2 border-t border-white/15">
+                    <span>13 Módulos</span>
+                    <span>+35 Fórmulas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="p-5">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Programa Base Completo</span>
+                <h3 class="text-base font-extrabold text-obsidian uppercase mt-1 leading-snug">
+                  DONAS &amp; CONOS DELUXE (13 MÓDULOS)
+                </h3>
+                <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                  Donas fritas, 16 recetas horneadas, 6 recetas en máquina eléctrica, 9 glaseados brillo espejo, negocio y conos trufados.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-stoneLine/70 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-neutral-400 line-through">$60.000 COP</span>
+                <span class="text-base font-extrabold text-obsidian">$15.000 COP</span>
+              </div>
+              <button
+                onclick="switchPage('syllabus')"
+                class="w-full min-h-[44px] bg-obsidian hover:bg-cocoa text-white text-[11px] font-extrabold tracking-[0.1em] uppercase py-2.5 rounded-full transition-colors">
+                Ver los 13 Módulos →
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Bono 1 Bocado Extra (Imagen Editorial Nueva) -->
+          <article class="group bg-sand rounded-3xl border border-stoneLine overflow-hidden flex flex-col justify-between hover:shadow-editorial transition-all duration-300">
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-sandDark">
+                <img
+                  src="assets/gen-bocado-extra.jpg"
+                  onerror="this.onerror=null;this.src=generateDeluxeBoxSVG();"
+                  alt="Bono 1 Galletas NY con chips y Cupcakes Red Velvet"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <span class="absolute top-3 left-3 bg-blush text-obsidian text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                  BONO 1 • GRATIS HOY
+                </span>
+              </div>
+              <div class="p-5">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-roseMuted">Ebook Bocado Extra</span>
+                <h3 class="text-base font-extrabold text-obsidian uppercase mt-1 leading-snug">
+                  GALLETAS NY &amp; CUPCAKES (10 RECETAS)
+                </h3>
+                <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                  5 Cookies artesanales (Chocolate, Chips NY, Pepas, Avena y Coco) + 5 Cupcakes (Red Velvet, Limón, Frutos Rojos y más).
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-stoneLine/70 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-neutral-400 line-through">Valor: $15.000</span>
+                <span class="text-xs font-extrabold text-emerald-700 uppercase">GRATIS INCLUIDO</span>
+              </div>
+              <button
+                onclick="openBonusPreviewModal('bocado')"
+                class="w-full min-h-[44px] bg-white hover:bg-sandDark text-obsidian border border-obsidian text-[11px] font-extrabold tracking-[0.1em] uppercase py-2.5 rounded-full transition-colors">
+                Ver Recetas del Bono →
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Bono 2 El Arte del Brownie (Imagen Editorial Nueva) -->
+          <article class="group bg-sand rounded-3xl border border-stoneLine overflow-hidden flex flex-col justify-between hover:shadow-editorial transition-all duration-300">
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-sandDark">
+                <img
+                  src="assets/gen-brownie-fudge.jpg"
+                  onerror="this.onerror=null;this.src=generateDeluxeBoxSVG();"
+                  alt="Bono 2 El Arte del Brownie Fudge con Oreo y Frambuesa"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <span class="absolute top-3 left-3 bg-blush text-obsidian text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                  BONO 2 • GRATIS HOY
+                </span>
+              </div>
+              <div class="p-5">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-roseMuted">Textura Fudge &amp; Costra</span>
+                <h3 class="text-base font-extrabold text-obsidian uppercase mt-1 leading-snug">
+                  EL ARTE DEL BROWNIE (8 FÓRMULAS)
+                </h3>
+                <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                  Húmedos por dentro y con costra brillante: Clásico, Oreo, Red Velvet, Nutella, Menta, Caramelo Salado y Frambuesa.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-stoneLine/70 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-neutral-400 line-through">Valor: $15.000</span>
+                <span class="text-xs font-extrabold text-emerald-700 uppercase">GRATIS INCLUIDO</span>
+              </div>
+              <button
+                onclick="openBonusPreviewModal('brownie')"
+                class="w-full min-h-[44px] bg-white hover:bg-sandDark text-obsidian border border-obsidian text-[11px] font-extrabold tracking-[0.1em] uppercase py-2.5 rounded-full transition-colors">
+                Ver Recetas del Bono →
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 4: Bono 3 & 4 Delicias al Horno + Calculadora Excel -->
+          <article class="group bg-sand rounded-3xl border border-stoneLine overflow-hidden flex flex-col justify-between hover:shadow-editorial transition-all duration-300">
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-sandDark flex items-center justify-center p-4">
+                <div class="w-full h-full rounded-2xl bg-white border border-stoneLine p-4 flex flex-col justify-between shadow-soft">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[9px] font-bold uppercase tracking-widest bg-obsidian text-white px-2.5 py-0.5 rounded-full">BONO 3 &amp; 4</span>
+                    <span class="text-[10px] font-extrabold text-emerald-700">.XLSX + PDF</span>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold text-obsidian bg-sand px-2.5 py-1.5 rounded-lg">
+                      📊 Calculadora de Precios Excel
+                    </div>
+                    <div class="text-[11px] font-bold text-obsidian bg-sand px-2.5 py-1.5 rounded-lg">
+                      🥐 20 Recetas Delicias al Horno
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold text-cocoa">+ Certificado Digital Incluido</span>
+                </div>
+                <span class="absolute top-3 left-3 bg-blush text-obsidian text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                  BONO 3 &amp; 4 • GRATIS
+                </span>
+              </div>
+              <div class="p-5">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-roseMuted">Herramienta + Ebook</span>
+                <h3 class="text-base font-extrabold text-obsidian uppercase mt-1 leading-snug">
+                  20 POSTRES + CALCULADORA EXCEL
+                </h3>
+                <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                  New York Cheesecake, Macarons, Roles de Canela, Churros + plantilla Excel automática para saber exactamente cuánto cobrar.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-stoneLine/70 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-neutral-400 line-through">Valor: $20.000</span>
+                <span class="text-xs font-extrabold text-emerald-700 uppercase">GRATIS INCLUIDO</span>
+              </div>
+              <button
+                onclick="openBonusPreviewModal('excel')"
+                class="w-full min-h-[44px] bg-white hover:bg-sandDark text-obsidian border border-obsidian text-[11px] font-extrabold tracking-[0.1em] uppercase py-2.5 rounded-full transition-colors">
+                Probar Calculadora Excel →
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMPARACIÓN CLARA: POR QUÉ FUNCIONA ESTE MÉTODO -->
+    <section id="transformacion" class="py-12 sm:py-24 px-4 sm:px-8 bg-sand border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block">
+              MÉTODO PROBADO • CERO DESPERDICIO
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-obsidian uppercase leading-tight">
+              DEJA DE ADIVINAR RECETAS Y COBRAR BARATO
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-cocoa">
+              Con fórmulas exactas en gramos cada bandeja sale esponjosa, brillante y rentable.
+            </p>
+
+            <!-- Comparativa limpia Sin Método vs Con Método -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div class="bg-white/75 rounded-2xl p-4 border border-stoneLine space-y-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 block">✕ Improvisando</span>
+                <ul class="text-xs text-neutral-600 space-y-1.5">
+                  <li>• Masas secas o aceitosas</li>
+                  <li>• Glaseados que se derriten</li>
+                  <li>• No sabes cuánto cobrar</li>
+                </ul>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border-2 border-obsidian space-y-2 shadow-soft">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block">✓ Con el Método Deluxe</span>
+                <ul class="text-xs text-obsidian font-medium space-y-1.5">
+                  <li>• Textura suave y pareja siempre</li>
+                  <li>• Brillo espejo y conos crocantes</li>
+                  <li>• Ganancia limpia del 40%+ por caja</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
+              <button
+                onclick="handleDirectPurchase()"
+                class="w-full sm:w-auto min-h-[50px] bg-obsidian hover:bg-cocoa text-white text-xs sm:text-sm font-extrabold tracking-[0.1em] uppercase px-7 py-4 rounded-full transition-all">
+                EMPEZAR HOY POR $15.000 →
+              </button>
+              <span class="text-xs text-neutral-600 text-center sm:text-left">
+                Inversión caja x12: <strong>~$11.500</strong> • Venta: <strong>$28.000+</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-3xl border border-stoneLine shadow-editorial p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-stoneLine pb-4">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-roseMuted block">EJEMPLO REAL • MÓDULO 10</span>
+                  <h3 class="text-lg font-extrabold uppercase text-obsidian mt-0.5">Rentabilidad por Caja x12</h3>
+                </div>
+                <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full">
+                  Margen 40%+
+                </span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between bg-sand rounded-2xl px-4 py-3 border border-stoneLine">
+                  <span class="text-neutral-600 font-medium">Insumos (masa + glaseado + toppings)</span>
+                  <span class="font-extrabold text-obsidian">$8.300 COP</span>
+                </div>
+                <div class="flex items-center justify-between bg-sand rounded-2xl px-4 py-3 border border-stoneLine">
+                  <span class="text-neutral-600 font-medium">Caja con ventana + etiqueta</span>
+                  <span class="font-extrabold text-obsidian">$3.200 COP</span>
+                </div>
+                <div class="flex items-center justify-between bg-obsidian text-white rounded-2xl px-4 py-3.5">
+                  <span class="font-bold">Precio de Venta Sugerido</span>
+                  <span class="text-lg font-extrabold">$28.000 COP</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 text-xs sm:text-sm">
+                <span class="text-neutral-500">Ganancia neta en tu bolsillo:</span>
+                <span class="text-xl font-extrabold text-emerald-700">+$16.500 COP / caja</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VIDEOS DE REFERENCIA & CLASES DE MUESTRA (DESLIZABLE EN CELULAR, GRID EN PC) -->
+    <section id="videos-muestra" class="py-12 sm:py-24 px-4 sm:px-8 bg-white border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
+          <div>
+            <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block mb-1.5">
+              MIRA EL RESULTADO REAL ANTES DE COMPRAR
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-obsidian uppercase">
+              VIDEOS DE MUESTRA DEL CURSO
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <p class="font-serif italic text-base sm:text-lg text-cocoa">
+              <span class="sm:hidden">Desliza y toca cualquier video para reproducirlo →</span>
+              <span class="hidden sm:inline">Toca cada video para reproducir la guía paso a paso</span>
+            </p>
+            <button
+              onclick="openVideoConfigModal()"
+              class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider bg-sand border border-stoneLine hover:border-obsidian text-obsidian px-4 py-2 rounded-full transition-colors">
+              Vincular URLs Drive
+            </button>
+          </div>
+        </div>
+
+        <!-- Carrusel Horizontal en Celular / 3 Columnas en Desktop -->
+        <div class="flex sm:grid sm:grid-cols-3 gap-4 sm:gap-7 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 sm:pb-0">
+
+          <!-- VIDEO 1.mp4 -->
+          <article onclick="openVideoModal(0)" class="min-w-[78%] sm:min-w-0 snap-center group cursor-pointer">
+            <div class="relative rounded-3xl overflow-hidden aspect-[4/5] sm:aspect-[9/16] bg-obsidian border border-stoneLine shadow-editorial">
+              <video
+                src="assets/video-1.mp4#t=0.8"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                onmouseenter="this.play().catch(()=>{})"
+                onmouseleave="this.pause()"
+                class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+              ></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/25 to-transparent pointer-events-none"></div>
+
+              <div class="absolute top-4 inset-x-4 flex items-center justify-between pointer-events-none">
+                <span class="bg-white/95 text-obsidian text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                  VIDEO 1
+                </span>
+                <span class="bg-obsidian/80 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                  HD • MP4
+                </span>
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-16 h-16 rounded-full bg-white/95 text-obsidian flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="absolute bottom-5 inset-x-5 text-white pointer-events-none">
+                <span class="font-serif italic text-sm text-blush block mb-1">Módulos 4 y 5 • Cocción exacta</span>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase leading-snug">
+                  Masa y Horneado Perfecto
+                </h3>
+                <p class="text-xs text-neutral-300 mt-1.5 line-clamp-2">
+                  Fluidez de mezcla, llenado en máquina eléctrica (4-6 min) y horneado parejo sin resequedad.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- VIDEO 2.mp4 -->
+          <article onclick="openVideoModal(1)" class="min-w-[78%] sm:min-w-0 snap-center group cursor-pointer">
+            <div class="relative rounded-3xl overflow-hidden aspect-[4/5] sm:aspect-[9/16] bg-obsidian border border-stoneLine shadow-editorial">
+              <video
+                src="assets/video-2.mp4#t=0.8"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                onmouseenter="this.play().catch(()=>{})"
+                onmouseleave="this.pause()"
+                class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+              ></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/25 to-transparent pointer-events-none"></div>
+
+              <div class="absolute top-4 inset-x-4 flex items-center justify-between pointer-events-none">
+                <span class="bg-white/95 text-obsidian text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                  VIDEO 2
+                </span>
+                <span class="bg-obsidian/80 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                  HD • MP4
+                </span>
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-16 h-16 rounded-full bg-white/95 text-obsidian flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="absolute bottom-5 inset-x-5 text-white pointer-events-none">
+                <span class="font-serif italic text-sm text-blush block mb-1">Módulo 6 • Acabado de vitrina</span>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase leading-snug">
+                  Glaseados Espejo y Decoración Pro
+                </h3>
+                <p class="text-xs text-neutral-300 mt-1.5 line-clamp-2">
+                  Baños de chocolate, glaseados de secado limpio y fijación de toppings gourmet.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- VIDEO 3.mp4 -->
+          <article onclick="openVideoModal(2)" class="min-w-[78%] sm:min-w-0 snap-center group cursor-pointer">
+            <div class="relative rounded-3xl overflow-hidden aspect-[4/5] sm:aspect-[9/16] bg-obsidian border border-stoneLine shadow-editorial">
+              <video
+                src="assets/video-3.mp4#t=0.8"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                onmouseenter="this.play().catch(()=>{})"
+                onmouseleave="this.pause()"
+                class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+              ></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/25 to-transparent pointer-events-none"></div>
+
+              <div class="absolute top-4 inset-x-4 flex items-center justify-between pointer-events-none">
+                <span class="bg-white/95 text-obsidian text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1 rounded-full">
+                  VIDEO 3
+                </span>
+                <span class="bg-obsidian/80 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                  HD • MP4
+                </span>
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-16 h-16 rounded-full bg-white/95 text-obsidian flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="absolute bottom-5 inset-x-5 text-white pointer-events-none">
+                <span class="font-serif italic text-sm text-blush block mb-1">Módulo 13 • Producto estrella</span>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase leading-snug">
+                  Armado y Relleno de Conos Trufados
+                </h3>
+                <p class="text-xs text-neutral-300 mt-1.5 line-clamp-2">
+                  Impermeabilización del barquillo waffle, rellenos cremosos y sellado crocante.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="mt-8 text-center">
+          <button
+            onclick="handleDirectPurchase()"
+            class="w-full sm:w-auto min-h-[50px] bg-obsidian hover:bg-cocoa text-white text-xs sm:text-sm font-extrabold tracking-[0.08em] uppercase px-7 py-4 rounded-full transition-all shadow-soft whitespace-nowrap">
+            DESBLOQUEAR CURSO — $15.000 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESEÑAS VERIFICADAS DE ALUMNAS (4.9 / 5.0 ★ • 342 EMPRENDEDORAS) -->
+    <section id="comunidad-resenas" class="py-12 sm:py-24 px-4 sm:px-8 bg-sand border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="bg-white rounded-3xl border border-stoneLine p-6 sm:p-10 mb-8 sm:mb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center shadow-soft">
+          <div class="lg:col-span-6 space-y-2">
+            <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block">
+              RESULTADOS REALES • COLOMBIA
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-obsidian uppercase">
+              +340 EMPRENDEDORAS YA VENDEN DESDE CASA
+            </h2>
+            <p class="font-serif italic text-base sm:text-lg text-cocoa">
+              Recuperaron los $15.000 COP desde su primera bandeja vendida.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-sand rounded-2xl p-5 sm:p-6 border border-stoneLine flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
+            <div class="text-center sm:border-r sm:border-stoneLine sm:pr-6 shrink-0">
+              <span class="text-4xl sm:text-5xl font-extrabold text-obsidian block leading-none">4.9</span>
+              <span class="text-cocoa text-base tracking-widest block my-1">★★★★★</span>
+              <span class="text-[11px] font-semibold text-neutral-500">342 reseñas verificadas</span>
+            </div>
+
+            <div class="w-full space-y-2 text-xs">
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-obsidian w-8">5 ★</span>
+                <div class="flex-1 h-2 bg-white rounded-full overflow-hidden border border-stoneLine">
+                  <div class="h-full bg-obsidian rounded-full" style="width: 93%;"></div>
+                </div>
+                <span class="text-neutral-500 w-9 text-right">93%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-obsidian w-8">4 ★</span>
+                <div class="flex-1 h-2 bg-white rounded-full overflow-hidden border border-stoneLine">
+                  <div class="h-full bg-obsidian rounded-full" style="width: 6%;"></div>
+                </div>
+                <span class="text-neutral-500 w-9 text-right">6%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-obsidian w-8">3 ★</span>
+                <div class="flex-1 h-2 bg-white rounded-full overflow-hidden border border-stoneLine">
+                  <div class="h-full bg-obsidian rounded-full" style="width: 1%;"></div>
+                </div>
+                <span class="text-neutral-500 w-9 text-right">1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid de 6 Reseñas Reales en Colombia -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <article class="bg-white rounded-3xl border border-stoneLine p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa text-sm tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sand text-obsidian px-2.5 py-1 rounded-full border border-stoneLine">Compra Verificada</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">
+                "Con la primera bandeja de 18 mini donas que vendí entre mis vecinos recuperé los $15.000 COP del curso y me quedó ganancia limpia. La receta de leche condensada en máquina queda espectacular."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stoneLine flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-obsidian uppercase">Camila Restrepo</p>
+                <p class="text-[11px] text-neutral-500">Medellín, Antioquia</p>
+              </div>
+              <span class="font-serif italic text-xs text-cocoa font-semibold">1ra bandeja vendida</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-stoneLine p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa text-sm tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sand text-obsidian px-2.5 py-1 rounded-full border border-stoneLine">Compra Verificada</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">
+                "Los Conos Trufados del Módulo 13 son un éxito total en mi catálogo. Impermeabilizar el barquillo por dentro hace que sigan crocantes todo el día y mis clientes repiten pedido cada semana."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stoneLine flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-obsidian uppercase">Valentina Cárdenas</p>
+                <p class="text-[11px] text-neutral-500">Bogotá D.C.</p>
+              </div>
+              <span class="font-serif italic text-xs text-cocoa font-semibold">Conos Trufados</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-stoneLine p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa text-sm tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sand text-obsidian px-2.5 py-1 rounded-full border border-stoneLine">Compra Verificada</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">
+                "La Calculadora de Precios en Excel que viene en los bonos me salvó. Antes no sabía cuánto cobrar por caja de 12 y ahora tengo claro mi margen del 40% en cada pedido."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stoneLine flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-obsidian uppercase">Laura Fernanda Gil</p>
+                <p class="text-[11px] text-neutral-500">Cali, Valle del Cauca</p>
+              </div>
+              <span class="font-serif italic text-xs text-cocoa font-semibold">Calculadora Excel</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-stoneLine p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa text-sm tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sand text-obsidian px-2.5 py-1 rounded-full border border-stoneLine">Compra Verificada</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">
+                "Por $15.000 pesos recibí muchísimo más de lo esperado: los 13 módulos más el ebook de Brownies y el de Galletas y Cupcakes. El glaseado de fresa y dulce de leche no se derrite con el clima cálido."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stoneLine flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-obsidian uppercase">Sofía Mendoza</p>
+                <p class="text-[11px] text-neutral-500">Barranquilla, Atlántico</p>
+              </div>
+              <span class="font-serif italic text-xs text-cocoa font-semibold">Pack Completo</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-stoneLine p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa text-sm tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sand text-obsidian px-2.5 py-1 rounded-full border border-stoneLine">Compra Verificada</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">
+                "Empecé horneando en molde de silicona con las recetas de Red Velvet y Oreo del Módulo 4. Con las ganancias de las dos primeras semanas compré mi máquina eléctrica."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stoneLine flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-obsidian uppercase">Daniela Rincón</p>
+                <p class="text-[11px] text-neutral-500">Bucaramanga, Santander</p>
+              </div>
+              <span class="font-serif italic text-xs text-cocoa font-semibold">Donas Horneadas</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-stoneLine p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa text-sm tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sand text-obsidian px-2.5 py-1 rounded-full border border-stoneLine">Compra Verificada</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">
+                "Las ideas de combos por media docena y docena del Módulo 11 hicieron que mis clientes me pidan por WhatsApp para cumpleaños y detalles empresariales todos los fines de semana."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stoneLine flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-obsidian uppercase">Andrea Salazar</p>
+                <p class="text-[11px] text-neutral-500">Pereira, Risaralda</p>
+              </div>
+              <span class="font-serif italic text-xs text-cocoa font-semibold">Catálogo WhatsApp</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BANNER CTA FINAL PÁGINA 1 -->
+    <section class="py-12 sm:py-24 px-4 sm:px-8 bg-white">
+      <div class="max-w-4xl mx-auto bg-sand rounded-3xl border border-stoneLine p-7 sm:p-14 text-center shadow-editorial">
+        <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block mb-2.5">
+          OFERTA LANZAMIENTO • 75% DE DESCUENTO HOY
+        </span>
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-obsidian uppercase leading-tight">
+          ¿LISTA PARA VENDER TU PRIMERA BANDEJA ESTA SEMANA?
+        </h2>
+        <p class="font-serif italic text-lg sm:text-2xl text-cocoa mt-3 mb-7">
+          Llévate los 13 Módulos + 3 Videos + 4 Bonos + Calculadora Excel + Certificado por un solo pago de $15.000 COP.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button
+            onclick="handleDirectPurchase()"
+            class="w-full sm:w-auto min-h-[52px] bg-obsidian hover:bg-cocoa text-white text-xs sm:text-sm font-extrabold tracking-[0.08em] uppercase px-7 py-4 rounded-full transition-all shadow-soft whitespace-nowrap">
+            COMPRAR CURSO — $15.000 →
+          </button>
+
+          <button
+            onclick="switchPage('syllabus')"
+            class="w-full sm:w-auto min-h-[48px] bg-white hover:bg-sandDark text-obsidian border border-obsidian text-xs sm:text-sm font-bold tracking-[0.06em] uppercase px-7 py-4 rounded-full transition-all whitespace-nowrap">
+            VER TEMARIO Y RECETAS
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       PÁGINA 2: CONTENIDO COMPLETO & AULA DEL CURSO (13 MÓDULOS + RECETARIO + EXCEL + FAQ)
+       ===================================================================== -->
+  <main id="page-syllabus" class="page-view hidden">
+
+    <!-- 1. CABECERA PÁGINA 2 -->
+    <section class="bg-sand border-b border-stoneLine py-10 sm:py-16 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3">
+            <button
+              onclick="switchPage('home')"
+              class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-obsidian transition-colors">
+              ← Volver a la Oferta Principal
+            </button>
+            <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight text-obsidian uppercase">
+              TEMARIO &amp; RECETAS DEL CURSO
+            </h1>
+            <p class="font-serif italic text-lg sm:text-xl text-cocoa">
+              Explora los 13 módulos completos, las recetas de los 4 bonos y prueba la calculadora de precios.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stoneLine p-5 flex items-center justify-between sm:justify-start gap-6 shadow-soft shrink-0">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block">Acceso Vitalicio</span>
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl sm:text-3xl font-extrabold text-obsidian">$15.000</span>
+                <span class="text-xs text-neutral-400 line-through">$60.000</span>
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-700">75% OFF • Entrega inmediata</span>
+            </div>
+            <button
+              onclick="handleDirectPurchase()"
+              class="min-h-[48px] bg-obsidian hover:bg-cocoa text-white text-xs font-extrabold tracking-[0.1em] uppercase px-5 py-3.5 rounded-full transition-colors">
+              Comprar Hoy →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOS 13 MÓDULOS COMPLETOS CON BUSCADOR Y FILTROS POR CATEGORÍA -->
+    <section class="py-12 sm:py-20 px-4 sm:px-8 bg-white border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Columna Izquierda (8 cols): Buscador + Filtros + Acordeón de 13 Módulos -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block">PROGRAMA PRINCIPAL</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-obsidian mt-1">
+                Los 13 Módulos Paso a Paso
+              </h2>
+            </div>
+            <button
+              onclick="toggleAllModules()"
+              id="btn-expand-all"
+              class="self-start sm:self-auto text-xs font-bold uppercase tracking-wider border border-stoneLine hover:border-obsidian px-4 py-2 rounded-full transition-colors">
+              Expandir todos
+            </button>
+          </div>
+
+          <!-- Buscador y Filtros por Categoría -->
+          <div class="bg-sand p-4 rounded-2xl border border-stoneLine space-y-3">
+            <div class="relative">
+              <input
+                id="module-search-input"
+                type="text"
+                oninput="filterModules()"
+                placeholder="Buscar módulo, receta o tema (ej: Red Velvet, Máquina, Glaseado, Conos)..."
+                class="w-full bg-white pl-10 pr-4 py-3 rounded-xl border border-stoneLine text-xs sm:text-sm focus:border-obsidian focus:outline-none"
+              />
+              <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+              </svg>
+            </div>
+
+            <div id="module-filter-pills" class="flex flex-wrap gap-1.5">
+              <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-pill bg-obsidian text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Todos (13)</button>
+              <button onclick="setCategoryFilter('Masas')" data-cat="Masas" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Masas</button>
+              <button onclick="setCategoryFilter('Horneadas')" data-cat="Horneadas" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Horneadas (16)</button>
+              <button onclick="setCategoryFilter('Fritas')" data-cat="Fritas" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Fritas</button>
+              <button onclick="setCategoryFilter('Máquina Eléctrica')" data-cat="Máquina Eléctrica" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Máquina Eléctrica (6)</button>
+              <button onclick="setCategoryFilter('Glaseados')" data-cat="Glaseados" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Glaseados (9)</button>
+              <button onclick="setCategoryFilter('Negocio')" data-cat="Negocio" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Negocio &amp; Costos</button>
+              <button onclick="setCategoryFilter('Conos Trufados')" data-cat="Conos Trufados" class="cat-pill bg-white text-neutral-600 border border-stoneLine hover:border-obsidian text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors">Conos Trufados</button>
+            </div>
+          </div>
+
+          <!-- Lista de Módulos -->
+          <div id="syllabus-accordion" class="divide-y divide-stoneLine border-y border-stoneLine">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+
+        <!-- Columna Derecha (4 cols): Checkout Lateral Sticky -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24">
+          <div class="bg-sand rounded-3xl border border-stoneLine p-6 sm:p-7 shadow-editorial space-y-5">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-stoneLine">
+              <img
+                src="assets/caja-deluxe.png"
+                onerror="this.onerror=null;this.src=generateDeluxeHeroSVG();"
+                alt="Pack Donas y Conos Deluxe"
+                class="w-16 h-16 rounded-2xl object-cover object-top border border-stoneLine shrink-0"
+              />
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest bg-blush text-obsidian px-2.5 py-0.5 rounded-full">
+                  75% OFF HOY
+                </span>
+                <h3 class="text-sm font-extrabold uppercase text-obsidian mt-1 leading-snug">
+                  Donas &amp; Conos Deluxe + 4 Bonos + Certificado
+                </h3>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between text-neutral-600">
+                <span>1. Donas &amp; Conos Deluxe (13 Módulos)</span>
+                <span class="line-through text-neutral-400">$60.000</span>
+              </div>
+              <div class="flex justify-between text-neutral-600">
+                <span>2. 3 Videos Guía HD (MP4)</span>
+                <span class="font-bold text-cocoa">INCLUIDO</span>
+              </div>
+              <div class="flex justify-between text-neutral-600">
+                <span>3. Bono 1: Galletas &amp; Cupcakes (10 rec.)</span>
+                <span class="font-bold text-emerald-700">GRATIS</span>
+              </div>
+              <div class="flex justify-between text-neutral-600">
+                <span>4. Bono 2: El Arte del Brownie (8 rec.)</span>
+                <span class="font-bold text-emerald-700">GRATIS</span>
+              </div>
+              <div class="flex justify-between text-neutral-600">
+                <span>5. Bono 3: Delicias al Horno (20 rec.)</span>
+                <span class="font-bold text-emerald-700">GRATIS</span>
+              </div>
+              <div class="flex justify-between text-neutral-600">
+                <span>6. Bono 4: Calculadora Excel + Diploma</span>
+                <span class="font-bold text-emerald-700">GRATIS</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-stoneLine flex items-end justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 block">Pago Único Total</span>
+                <span class="text-xs font-semibold text-emerald-700">Ahorras $45.000 COP</span>
+              </div>
+              <div class="text-right">
+                <span class="text-3xl font-extrabold text-obsidian">$15.000</span>
+                <span class="text-[11px] font-bold text-neutral-500 block">COP</span>
+              </div>
+            </div>
+
+            <button
+              onclick="handleDirectPurchase()"
+              class="w-full min-h-[50px] bg-obsidian hover:bg-cocoa text-white text-xs font-extrabold tracking-[0.12em] uppercase py-4 px-5 rounded-full transition-all shadow-soft">
+              QUIERO ACCESO INMEDIATO — $15.000 →
+            </button>
+
+            <div class="flex flex-wrap justify-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-obsidian pt-1">
+              <span class="bg-white border border-stoneLine px-2.5 py-1 rounded-md">Nequi</span>
+              <span class="bg-white border border-stoneLine px-2.5 py-1 rounded-md">Daviplata</span>
+              <span class="bg-white border border-stoneLine px-2.5 py-1 rounded-md">PSE</span>
+              <span class="bg-white border border-stoneLine px-2.5 py-1 rounded-md">Bancolombia</span>
+              <span class="bg-white border border-stoneLine px-2.5 py-1 rounded-md">Tarjetas</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. VISTA PREVIA DE RECETAS & BONOS REALES + SIMULADOR EXCEL -->
+    <section id="aula-bonos" class="py-12 sm:py-24 px-4 sm:px-8 bg-sand border-b border-stoneLine">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="max-w-3xl mb-8 sm:mb-10">
+          <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block mb-2">
+            EXPLORADOR DE BONOS INCLUIDOS
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-obsidian uppercase">
+            RECETAS DE LOS 4 BONOS &amp; CALCULADORA EXCEL
+          </h2>
+          <p class="font-serif italic text-lg sm:text-xl text-cocoa mt-2">
+            Selecciona cualquiera de los 4 bonos para leer sus fichas técnicas reales o probar la Calculadora de Precios.
+          </p>
+        </div>
+
+        <!-- Tabs de los 4 Bonos -->
+        <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
+          <button onclick="switchBonusTab('bocado')" id="btab-bocado" class="bonus-tab bg-obsidian text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all">
+            Bono 1: Galletas &amp; Cupcakes (10)
+          </button>
+          <button onclick="switchBonusTab('brownie')" id="btab-brownie" class="bonus-tab bg-white text-obsidian border border-stoneLine hover:border-obsidian text-[11px] sm:text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all">
+            Bono 2: El Arte del Brownie (8)
+          </button>
+          <button onclick="switchBonusTab('delicias')" id="btab-delicias" class="bonus-tab bg-white text-obsidian border border-stoneLine hover:border-obsidian text-[11px] sm:text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all">
+            Bono 3: Delicias al Horno (20)
+          </button>
+          <button onclick="switchBonusTab('excel')" id="btab-excel" class="bonus-tab bg-white text-obsidian border border-stoneLine hover:border-obsidian text-[11px] sm:text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all">
+            Bono 4: Calculadora Precios Excel
+          </button>
+        </div>
+
+        <!-- Contenedor Dinámico del Bono Seleccionado -->
+        <div id="bonus-showcase-panel" class="bg-white rounded-3xl border border-stoneLine p-5 sm:p-10 shadow-editorial">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. PREGUNTAS FRECUENTES -->
+    <section class="py-12 sm:py-24 px-4 sm:px-8 bg-white">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10 sm:mb-12">
+          <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-roseMuted block mb-2">
+            DUDAS RESUELTAS AL INSTANTE
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-obsidian uppercase">
+            PREGUNTAS FRECUENTES
+          </h2>
+        </div>
+
+        <div class="divide-y divide-stoneLine border-y border-stoneLine">
+          <div class="accordion-item py-5 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-sm sm:text-base font-bold text-obsidian">¿Cómo recibo acceso al curso después de pagar?</h3>
+              <span class="accordion-plus text-xl font-light text-obsidian transition-transform duration-300">+</span>
+            </div>
+            <div class="accordion-body">
+              <p class="pt-3 text-sm text-neutral-600 leading-relaxed">
+                Al completar tu pago único de $15.000 COP, accedes de inmediato al enlace directo con los PDFs completos, los 3 videos guía (`VIDEO 1.mp4`, `VIDEO 2.mp4`, `VIDEO 3.mp4`), la plantilla editable en Excel y el certificado descargable.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item py-5 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-sm sm:text-base font-bold text-obsidian">¿Necesito máquina eléctrica de mini donas para comenzar?</h3>
+              <span class="accordion-plus text-xl font-light text-obsidian transition-transform duration-300">+</span>
+            </div>
+            <div class="accordion-body">
+              <p class="pt-3 text-sm text-neutral-600 leading-relaxed">
+                No es indispensable. El Módulo 3 enseña donas fritas tradicionales, el Módulo 4 incluye 16 recetas horneadas en molde convencional, el Módulo 5 está dedicado a máquinas eléctricas (Babycakes, Nostalgia, Dash, Wilfa) y el Módulo 13 enseña Conos Trufados sin necesidad de máquina.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item py-5 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-sm sm:text-base font-bold text-obsidian">¿El pago de $15.000 COP es único o mensual?</h3>
+              <span class="accordion-plus text-xl font-light text-obsidian transition-transform duration-300">+</span>
+            </div>
+            <div class="accordion-body">
+              <p class="pt-3 text-sm text-neutral-600 leading-relaxed">
+                Es un <strong>único pago de $15.000 COP</strong> (75% de descuento sobre su valor normal de $60.000 COP). Tienes acceso de por vida y puedes descargar todos los archivos a tu celular o computador.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item py-5 cursor-pointer" onclick="toggleAccordion(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-sm sm:text-base font-bold text-obsidian">¿Las recetas vienen con medidas exactas en gramos?</h3>
+              <span class="accordion-plus text-xl font-light text-obsidian transition-transform duration-300">+</span>
+            </div>
+            <div class="accordion-body">
+              <p class="pt-3 text-sm text-neutral-600 leading-relaxed">
+                Sí, todas las fórmulas del curso principal y de los bonos están detalladas en gramos y mililitros con procedimiento paso a paso para garantizar consistencia profesional en cada lote.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER MINIMALISTA (CON ESPACIO INFERIOR PARA BARRA MÓVIL)
+       ===================================================================== -->
+  <footer class="bg-obsidian text-white pt-12 pb-24 lg:pb-12 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/15">
+      <div>
+        <span class="block text-lg font-extrabold tracking-[0.18em] uppercase">
+          DONAS <span class="font-serif italic font-normal text-blush lowercase tracking-normal">&amp;</span> CONOS DELUXE
+        </span>
+        <p class="text-xs text-neutral-400 mt-2 max-w-md">
+          Diplomado digital completo: 13 módulos paso a paso, 3 videos guía, 4 ebooks bono y calculadora de costos en Excel.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-semibold tracking-wider uppercase text-neutral-300">
+        <button onclick="switchPage('home')" class="hover:text-white transition-colors">Oferta Principal</button>
+        <button onclick="switchPage('syllabus')" class="hover:text-white transition-colors">Temario &amp; Recetas (13)</button>
+        <button onclick="openCartDrawer()" class="hover:text-white transition-colors">Tu Pack</button>
+        <button onclick="openPaymentConfigModal()" class="text-blush hover:text-white transition-colors underline underline-offset-4">
+          Configurar Link de Pago
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
+      <p>© 2026 Donas &amp; Conos Deluxe Academy. Todos los derechos reservados.</p>
+      <p>Acceso inmediato de por vida • Colombia</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       BARRA FIJA INFERIOR SOLO PARA CELULAR (CONVERSIÓN DE PAUTA)
+       ===================================================================== -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stoneLine px-4 py-3 shadow-[0_-8px_28px_rgba(20,20,20,0.08)] flex items-center justify-between gap-3">
+    <div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] text-neutral-400 line-through font-bold">$60.000</span>
+        <span class="bg-blush text-obsidian text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full">75% OFF</span>
+      </div>
+      <span class="text-lg font-extrabold text-obsidian leading-none block mt-0.5">$15.000 COP</span>
+    </div>
+    <button
+      onclick="handleDirectPurchase()"
+      class="flex-1 max-w-[230px] min-h-[46px] bg-obsidian hover:bg-cocoa active:scale-[0.98] text-white text-xs font-extrabold tracking-[0.08em] uppercase px-4 py-3 rounded-full transition-all shadow-sm text-center">
+      COMPRAR CURSO HOY →
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER LATERAL DE BOLSA DE COMPRA / CHECKOUT RÁPIDO
+       ===================================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="drawer-backdrop fixed inset-0 bg-obsidian/55 backdrop-blur-sm"></div>
+
+    <aside class="drawer-panel fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between z-10">
+      <div class="px-6 py-5 border-b border-stoneLine flex items-center justify-between">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-obsidian block">RESUMEN DE TU PACK</span>
+          <span class="text-[11px] text-emerald-700 font-semibold">✓ Cupón 75% OFF aplicado ($45.000 de ahorro)</span>
+        </div>
+        <button onclick="closeCartDrawer()" aria-label="Cerrar bolsa" class="w-9 h-9 rounded-full border border-stoneLine hover:border-obsidian flex items-center justify-center text-sm font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <div class="flex gap-4 bg-sand p-4 rounded-2xl border border-stoneLine">
+          <img
+            src="assets/caja-deluxe.png"
+            onerror="this.onerror=null;this.src=generateDeluxeHeroSVG();"
+            alt="Donas y Conos Deluxe"
+            class="w-20 h-20 rounded-xl object-cover object-top border border-stoneLine shrink-0"
+          />
+          <div class="flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-roseMuted">Acceso Digital Vitalicio</span>
+            <h4 class="text-xs sm:text-sm font-extrabold uppercase text-obsidian mt-0.5">
+              Donas &amp; Conos Deluxe (13 Módulos + 3 Videos)
+            </h4>
+            <div class="mt-2 flex items-center gap-2">
+              <span class="text-xs text-neutral-400 line-through">$60.000</span>
+              <span class="text-sm font-extrabold text-obsidian">$15.000 COP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">4 Bonos incluidos gratis hoy:</p>
+          <div class="bg-white border border-stoneLine rounded-2xl p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-obsidian">• Bono 1: Galletas &amp; Cupcakes (10 rec.)</span>
+              <span class="font-bold text-emerald-700">GRATIS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-obsidian">• Bono 2: El Arte del Brownie (8 rec.)</span>
+              <span class="font-bold text-emerald-700">GRATIS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-obsidian">• Bono 3: Delicias al Horno (20 rec.)</span>
+              <span class="font-bold text-emerald-700">GRATIS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-obsidian">• Bono 4: Calculadora Excel + Certificado</span>
+              <span class="font-bold text-emerald-700">GRATIS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 border-t border-stoneLine bg-sand space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-neutral-600">Total a Pagar (Pago Único)</span>
+          <span class="text-2xl font-extrabold text-obsidian">$15.000 COP</span>
+        </div>
+
+        <button
+          onclick="proceedToCheckout()"
+          class="w-full min-h-[50px] bg-obsidian hover:bg-cocoa text-white text-xs sm:text-sm font-extrabold tracking-[0.12em] uppercase py-4 rounded-full transition-all shadow-soft">
+          IR A PAGAR $15.000 COP →
+        </button>
+
+        <button
+          onclick="closeCartDrawer(); openPaymentConfigModal();"
+          class="w-full text-center text-[11px] font-semibold text-neutral-500 hover:text-obsidian underline">
+          Configurar enlace de pago (Nequi / Wompi / Hotmart / WhatsApp)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE VISTA PREVIA DE RECETA INDIVIDUAL (DEL CURSO O DE LOS BONOS)
+       ===================================================================== -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-stoneLine shadow-2xl page-view">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-stoneLine">
+        <div>
+          <span id="rmodal-source" class="text-[10px] font-extrabold uppercase tracking-widest bg-blush text-obsidian px-3 py-1 rounded-full">
+            RECETA REAL DEL CURSO
+          </span>
+          <h3 id="rmodal-title" class="text-xl sm:text-2xl font-extrabold uppercase text-obsidian mt-2">
+            Título de la Receta
+          </h3>
+          <p id="rmodal-meta" class="font-serif italic text-sm text-cocoa mt-0.5">
+            Rendimiento y tiempos
+          </p>
+        </div>
+        <button onclick="closeRecipeModal()" aria-label="Cerrar receta" class="w-9 h-9 rounded-full border border-stoneLine hover:border-obsidian flex items-center justify-center text-sm font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="py-5 space-y-5">
+        <div class="bg-sand rounded-2xl p-5 border border-stoneLine">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-obsidian mb-3">
+            Ingredientes Exactos (En Gramos)
+          </h4>
+          <ul id="rmodal-ingredients" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-neutral-700">
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-obsidian mb-2.5">
+            Procedimiento Paso a Paso
+          </h4>
+          <ol id="rmodal-steps" class="space-y-2 text-xs sm:text-sm text-neutral-700 list-decimal pl-5 leading-relaxed">
+          </ol>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-stoneLine flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs font-semibold text-neutral-500">Accede a las +70 recetas completas hoy</span>
+        <button
+          onclick="closeRecipeModal(); handleDirectPurchase();"
+          class="w-full sm:w-auto min-h-[46px] bg-obsidian hover:bg-cocoa text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3 rounded-full transition-colors">
+          Obtener Curso Completo — $15.000 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL REPRODUCTOR DE VIDEOS DE REFERENCIA (VIDEO 1, 2 Y 3.mp4)
+       ===================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-7 border border-stoneLine shadow-2xl page-view max-h-[94vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-4 mb-3 sm:mb-4">
+        <div>
+          <span id="vmodal-tag" class="text-[10px] font-bold uppercase tracking-widest bg-sand text-obsidian px-3 py-1 rounded-full border border-stoneLine">
+            VIDEO 1.MP4
+          </span>
+          <h3 id="vmodal-title" class="text-base sm:text-lg font-extrabold uppercase text-obsidian mt-1.5">
+            Masa y Horneado Perfecto
+          </h3>
+        </div>
+        <button onclick="closeVideoModal()" aria-label="Cerrar video" class="w-9 h-9 rounded-full border border-stoneLine hover:border-obsidian flex items-center justify-center text-sm font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div id="vmodal-stage" class="relative rounded-2xl overflow-hidden bg-black mb-4 border border-stoneLine flex items-center justify-center">
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-sand p-4 rounded-2xl border border-stoneLine">
+        <p id="vmodal-desc" class="text-xs sm:text-sm text-neutral-600">
+          Guía visual extraída de la carpeta del curso.
+        </p>
+        <button
+          onclick="closeVideoModal(); handleDirectPurchase();"
+          class="w-full sm:w-auto min-h-[44px] bg-obsidian hover:bg-cocoa text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 rounded-full transition-colors shrink-0">
+          Quiero el Curso — $15.000 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL CONFIGURACIÓN DE VIDEOS DRIVE (VIDEO 1, 2, 3.mp4)
+       ===================================================================== -->
+  <div id="video-config-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-stoneLine shadow-2xl relative page-view">
+      <button onclick="closeVideoConfigModal()" aria-label="Cerrar" class="absolute top-5 right-5 w-8 h-8 rounded-full border border-stoneLine flex items-center justify-center text-xs font-bold">
+        ✕
+      </button>
+      <span class="text-[10px] font-bold uppercase tracking-widest text-roseMuted block mb-1">ARCHIVOS MP4 DE GOOGLE DRIVE</span>
+      <h3 class="text-lg font-extrabold uppercase text-obsidian mb-2">Vincular Videos de Muestra</h3>
+      <p class="text-xs text-neutral-600 mb-4 leading-relaxed">
+        Por defecto se reproducen los archivos locales <strong>video-1.mp4</strong>, <strong>video-2.mp4</strong> y <strong>video-3.mp4</strong>. Si prefieres usar enlaces de Google Drive o YouTube, pégalos aquí:
+      </p>
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="text-[11px] font-bold text-obsidian block mb-1">VIDEO 1.mp4 (Masa y Horneado Perfecto)</label>
+          <input id="input-vid-0" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-xs focus:border-obsidian focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-obsidian block mb-1">VIDEO 2.mp4 (Glaseados Espejo y Decoración Pro)</label>
+          <input id="input-vid-1" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-xs focus:border-obsidian focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-obsidian block mb-1">VIDEO 3.mp4 (Armado y Relleno de Conos Trufados)</label>
+          <input id="input-vid-2" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-xs focus:border-obsidian focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="saveVideoLinks()" class="flex-1 bg-obsidian text-white text-xs font-bold uppercase tracking-wider py-3 rounded-full">
+          Guardar Enlaces
+        </button>
+        <button onclick="closeVideoConfigModal()" class="bg-sand border border-stoneLine text-obsidian text-xs font-bold uppercase tracking-wider py-3 px-4 rounded-full">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL CONFIGURACIÓN DEL ENLACE DE PAGO (NEQUI / DAVIPLATA / WOMPI / HOTMART)
+       ===================================================================== -->
+  <div id="payment-config-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-stoneLine shadow-2xl relative page-view">
+      <button onclick="closePaymentConfigModal()" aria-label="Cerrar" class="absolute top-5 right-5 w-8 h-8 rounded-full border border-stoneLine flex items-center justify-center text-xs font-bold">
+        ✕
+      </button>
+
+      <span class="text-[10px] font-bold uppercase tracking-widest bg-blush text-obsidian px-3 py-1 rounded-full inline-block mb-3">
+        CHECKOUT DIRECTO • $15.000 COP
+      </span>
+      <h3 class="text-lg font-extrabold uppercase text-obsidian mb-2">
+        Configurar Tu Enlace de Pago
+      </h3>
+      <p class="text-xs text-neutral-600 mb-4 leading-relaxed">
+        Pega aquí tu link de cobro (<strong>Wompi, Bold, Nequi, Daviplata, MercadoPago, Hotmart</strong> o <strong>WhatsApp</strong>). Se guardará automáticamente para todos los botones de compra de la página:
+      </p>
+
+      <div class="space-y-3 mb-4">
+        <input
+          id="payment-link-input"
+          type="url"
+          placeholder="https://checkout.wompi.co/l/... o https://wa.me/57..."
+          class="w-full px-4 py-3 rounded-xl border border-stoneLine text-xs font-medium focus:border-obsidian focus:outline-none"
+        />
+        <p id="payment-saved-msg" class="hidden text-xs font-bold text-emerald-700">
+          ✓ Enlace guardado. Abriendo tu pasarela de pago...
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button
+          onclick="saveAndRedirectPayment()"
+          class="flex-1 bg-obsidian hover:bg-cocoa text-white text-xs font-bold uppercase tracking-wider py-3.5 px-5 rounded-full transition-colors">
+          Guardar e Ir al Pago →
+        </button>
+        <button
+          onclick="closePaymentConfigModal()"
+          class="bg-sand border border-stoneLine text-obsidian text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-full">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CONTENIDO REAL DEL DRIVE, RECETARIO, SIMULADOR EXCEL Y PAGO
+       ===================================================================== -->
+  <script>
+    // 1. FALLBACKS SVG EDITORIALES DE LUJO SI NO CARGAN IMÁGENES EXTERNAS
+    function generateDeluxeHeroSVG() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#F4EFEA"/>
+        <circle cx="240" cy="240" r="115" fill="#D9A066"/>
+        <circle cx="240" cy="240" r="102" fill="#EED6D3"/>
+        <circle cx="240" cy="240" r="36" fill="#F4EFEA"/>
+        <circle cx="430" cy="340" r="115" fill="#3B231A"/>
+        <circle cx="430" cy="340" r="36" fill="#F4EFEA"/>
+        <polygon points="560,140 720,210 610,470" fill="#C9965B"/>
+        <ellipse cx="635" cy="180" rx="85" ry="42" transform="rotate(24 635 180)" fill="#3B231A"/>
+        <text x="400" y="545" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4" fill="#141414">DONAS &amp; CONOS DELUXE</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function generateDeluxeBoxSVG() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#FAF7F4"/>
+        <rect x="110" y="80" width="580" height="440" rx="28" fill="#FFFFFF" stroke="#E6DFD8" stroke-width="4"/>
+        <line x1="400" y1="80" x2="400" y2="520" stroke="#E6DFD8" stroke-width="4"/>
+        <circle cx="255" cy="195" r="55" fill="#3B231A"/><circle cx="255" cy="195" r="18" fill="#FFFFFF"/>
+        <circle cx="255" cy="395" r="55" fill="#EED6D3"/><circle cx="255" cy="395" r="18" fill="#FFFFFF"/>
+        <polygon points="460,155 630,190 480,255" fill="#C9965B"/>
+        <polygon points="460,345 630,380 480,445" fill="#3B231A"/>
+        <text x="400" y="565" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" letter-spacing="3" fill="#3B231A">CAJA SURTIDA DELUXE</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // 2. CONFIGURACIÓN PERSISTENTE DE PAGO Y VIDEOS
+    const STORAGE_KEY_PAYMENT = 'donas_deluxe_payment_link_v3';
+    const STORAGE_KEY_VIDEOS = 'donas_deluxe_videos_v3';
+    const DEFAULT_PAYMENT_LINK = "https://whop.com/checkout/plan_pO8RwiXz4adqc/?session=chs_E9xp5ZQGX3sqDe";
+    let PAYMENT_LINK = localStorage.getItem(STORAGE_KEY_PAYMENT) || DEFAULT_PAYMENT_LINK;
+
+    // 3. BASE DE DATOS REAL DE LOS 13 MÓDULOS DEL PDF '1. Donas & Conos Deluxe.pdf'
+    const SYLLABUS_MODULES = [
+      {
+        num: "01",
+        category: "Negocio",
+        title: "Presentación y Bienvenida — Versatilidad, Atracción Visual, Rentabilidad y Margen",
+        summary: "Bienvenida al diplomado y fundamentos del modelo de negocio de mini donas y conos trufados.",
+        bullets: [
+          "Versatilidad de sabores, rellenos y presentaciones para eventos, desayunos sorpresa y venta diaria.",
+          "Atracción visual: por qué el glaseado brillante y los toppings multiplican las ventas por impulso en redes.",
+          "Rentabilidad y margen: estructura de bajo costo en materia prima con alta percepción de valor."
+        ],
+        recipes: []
+      },
+      {
+        num: "02",
+        category: "Masas",
+        title: "Tipos de Donas — Tradicionales, Rellenas, Cake/Bizcocho, Levadura, Fritas Especiales y Mini Donas",
+        summary: "Clasificación técnica de cada tipo de dona y diferencias clave según el método de cocción.",
+        bullets: [
+          "Donas Tradicionales de anillo, Donas Rellenas (tipo berlinesa) y Donas tipo Cake/Bizcocho con polvo de hornear.",
+          "Donas de Levadura fermentadas, Fritas Especiales (trenzas/nudos) y Mini Donas de bocado.",
+          "Comparativa técnica: textura, absorción de grasa, vida útil y rendimiento entre horneadas, fritas y en máquina eléctrica."
+        ],
+        recipes: []
+      },
+      {
+        num: "03",
+        category: "Fritas",
+        title: "Donas Fritas — Fermentación, Temperatura Exacta (180-190°C) y Receta Completa",
+        summary: "Control de temperatura del aceite a 180-190°C, levado óptimo y receta tradicional paso a paso.",
+        bullets: [
+          "Manejo exacto de temperatura del aceite (180°C - 190°C) para evitar que queden crudas por dentro o aceitosas.",
+          "Tiempos de primera y segunda fermentación para lograr el característico anillo blanco central."
+        ],
+        recipes: ["dona_frita_clasica"]
+      },
+      {
+        num: "04",
+        category: "Horneadas",
+        title: "Donas Horneadas — 16 Recetas Completas en Gramos + 8 Errores que Debes Evitar",
+        summary: "Recetario maestro de donas al horno (Vainilla, Chocolate, Canela, Red Velvet, Nutella, Nuez, Plátano, Coco, Manzana, Chocochips, Naranja, Limón, Oreo, Café, Veganas y Arándanos) + solución a los 8 errores más comunes.",
+        bullets: [
+          "16 fórmulas completas: Vainilla, Chocolate, Canela, Red Velvet, Nutella, Nuez, Plátano, Coco, Manzana, Chocochips, Naranja, Limón, Oreo, Café, Veganas y Arándanos.",
+          "Guía de 8 Errores que debes evitar: sobrebatir la mezcla, llenar los moldes más del 80%, abrir el horno antes de tiempo y glasear en caliente."
+        ],
+        recipes: ["dona_horneada_red_velvet", "dona_horneada_oreo", "dona_horneada_vainilla"]
+      },
+      {
+        num: "05",
+        category: "Máquina Eléctrica",
+        title: "Mini Donas con Máquina Eléctrica — Marcas Recomendadas (Babycakes, Nostalgia, Dash, Wilfa) y 6 Recetas",
+        summary: "Guía completa de máquinas eléctricas, tiempos (4-6 min) y 6 fórmulas adaptadas.",
+        bullets: [
+          "Comparativa de máquinas eléctricas: Babycakes, Nostalgia, Dash y Wilfa (capacidad, antiadherente y potencia).",
+          "6 recetas calibradas en gramos: Vainilla, Leche Condensada, Miel, Dulce de Leche, Calabaza y Combinadas."
+        ],
+        recipes: ["mini_dona_leche_condensada", "mini_dona_dulce_leche"]
+      },
+      {
+        num: "06",
+        category: "Glaseados",
+        title: "Decoración Profesional — Glaseados Creativos, Baños de Chocolate, Rellenos y 9 Recetas de Glaseados",
+        summary: "9 fórmulas de glaseados sedosos, baños de cobertura y rellenos estables.",
+        bullets: [
+          "9 recetas completas: Vainilla, Chocolate, Coco, Canela, Fresa, Limón, Dulce de Leche/Cajeta, Glaseado Verde/Rojo Navideño y Glaseado Real firme.",
+          "Técnicas de marmoleado, hilos finos con manga y fijación de toppings sin deslizamiento."
+        ],
+        recipes: ["glaseado_fresa_espejo", "glaseado_dulce_leche", "glaseado_real_firme"]
+      },
+      {
+        num: "07",
+        category: "Negocio",
+        title: "Emprender desde Casa — Estrategias de Venta, Redes Sociales Diarias y Servicio al Cliente",
+        summary: "Plan de acción para lanzar tu marca desde la cocina de tu casa sin local comercial.",
+        bullets: [
+          "Validación rápida con clientes cercanos, oficinas, colegios y celebraciones familiares.",
+          "Rutina diaria de publicaciones en estados de WhatsApp, historias de Instagram y atención postventa."
+        ],
+        recipes: []
+      },
+      {
+        num: "08",
+        category: "Negocio",
+        title: "Desarrolla tu Marca — Esencia, Naming, Logo, Paleta, Fotografía y Propuesta Única de Venta (USP)",
+        summary: "Construcción de identidad visual profesional para destacar frente a la competencia.",
+        bullets: [
+          "Definición de esencia de marca, elección de nombre (naming), logotipo limpio y paleta cromática.",
+          "Fotografía gastronómica con luz natural y redacción de tu Propuesta Única de Venta (USP)."
+        ],
+        recipes: []
+      },
+      {
+        num: "09",
+        category: "Negocio",
+        title: "Proveedores, Presentación y Empaque — Materias Primas, Empaques Seguros/Sostenibles y Normativa",
+        summary: "Selección de insumos de calidad, empaques de alto valor percibido e higiene.",
+        bullets: [
+          "Criterios para elegir proveedores de harina, coberturas de chocolate y cajas con ventana.",
+          "Empaques seguros y sostenibles, etiquetado con fecha de elaboración y normas básicas de higiene."
+        ],
+        recipes: []
+      },
+      {
+        num: "10",
+        category: "Negocio",
+        title: "Establece el Precio de Venta — Fórmula de Costos, Margen del 30%-40% y Ejemplo Práctico Desglosado",
+        summary: "Matemática clara de costos directos, indirectos y utilidad por media docena y docena.",
+        bullets: [
+          "Fórmula exacta: Costo de Materia Prima + Empaque + Gastos Indirectos + Mano de Obra + Margen (30% - 40%).",
+          "Ejemplo práctico desglosado paso a paso para cajas de 6 y 12 unidades."
+        ],
+        recipes: []
+      },
+      {
+        num: "11",
+        category: "Negocio",
+        title: "Elabora un Catálogo Irresistible — Formato Impreso y Digital PDF, Fotografía, Combos y Testimonios",
+        summary: "Diseño de menú vendedor optimizado para enviar por WhatsApp Business.",
+        bullets: [
+          "Estructura de catálogo digital PDF de carga rápida con fotografías reales y descripción sensorial.",
+          "Creación de combos por media docena, docena y cajas mixtas de Donas + Conos Trufados."
+        ],
+        recipes: []
+      },
+      {
+        num: "12",
+        category: "Negocio",
+        title: "Marketing y Publicidad — Público Objetivo, Instagram, Facebook Ads, Influencers Gastronómicos y ROI",
+        summary: "Estrategias orgánicas y de pauta local para atraer pedidos constantes.",
+        bullets: [
+          "Segmentación de público objetivo por ubicación y ocasiones de regalo.",
+          "Guiones de Reels en Instagram, campañas locales en Facebook Ads, colaboraciones con micro-influencers y medición de ROI."
+        ],
+        recipes: []
+      },
+      {
+        num: "13",
+        category: "Conos Trufados",
+        title: "Conos Trufados: Recetas, Empaques y Almacenamiento — 6 Variedades Gourmet y Oportunidad en Latinoamérica",
+        summary: "Tendencia de alta rentabilidad en Latinoamérica: barquillos bañados en chocolate con rellenos cremosos.",
+        bullets: [
+          "6 variedades gourmet: Chocolate Intenso, Frutales (Fresa/Maracuyá), Cítricos (Limón), Cremosos (Dulce de Leche), Combinados y Gourmet (Pistacho/Oreo).",
+          "Técnica de impermeabilización interna, sellado hermético, empaque individual y conservación crocante."
+        ],
+        recipes: ["cono_trufado_dulce_leche", "cono_trufado_chocolate_oreo"]
+      }
+    ];
+
+    // 4. FICHAS REALES DE RECETAS (EXTRAÍDAS DEL CURSO Y DE LOS 4 BONOS DEL DRIVE)
+    const REAL_RECIPES = {
+      dona_frita_clasica: {
+        source: "Módulo 3 • Donas Fritas",
+        title: "Donas Fritas Clásicas Esponjosas",
+        meta: "Rendimiento: 16-20 mini donas • Aceite a 180-190°C",
+        ingredients: [
+          "250 g de harina de trigo todo uso",
+          "35 g de azúcar blanca",
+          "5 g de levadura seca instantánea",
+          "1 huevo entero a temperatura ambiente",
+          "110 ml de leche tibia",
+          "35 g de mantequilla sin sal pomada",
+          "2 g de sal fina + 5 ml esencia de vainilla",
+          "Aceite neutro abundante para freír (180-190°C)"
+        ],
+        steps: [
+          "Activa la levadura en la leche tibia con una cucharadita de azúcar durante 10 minutos hasta que espume.",
+          "Mezcla la harina, el azúcar restante y la sal. Incorpora la leche con levadura, el huevo y la vainilla.",
+          "Amasa 8 minutos, integra la mantequilla pomada y continúa amasando hasta obtener una masa lisa y elástica.",
+          "Deja reposar tapada 45-60 minutos hasta duplicar volumen. Estira a 1.2 cm de grosor, corta los discos y fermenta 25 minutos más.",
+          "Fríe en aceite a 180-190°C durante 45-60 segundos por lado hasta dorar. Escurre sobre papel absorbente."
+        ]
+      },
+      dona_horneada_red_velvet: {
+        source: "Módulo 4 • Donas Horneadas",
+        title: "Mini Donas Horneadas Red Velvet",
+        meta: "Rendimiento: 18-20 mini donas • Horno 175°C (10-12 min)",
+        ingredients: [
+          "180 g de harina de trigo tamizada",
+          "15 g de cacao alcalino en polvo",
+          "130 g de azúcar granulada",
+          "5 g de polvo de hornear + pizca de sal",
+          "1 huevo grande + 120 ml de buttermilk (leche con 1 cdta de limón)",
+          "50 g de mantequilla derretida tibia",
+          "5 ml de esencia de vainilla + colorante rojo en gel"
+        ],
+        steps: [
+          "Precalienta el horno a 175°C y engrasa ligeramente tu molde para mini donas.",
+          "Tamiza harina, cacao, polvo de hornear y sal en un bol.",
+          "Bate ligeramente el huevo con el azúcar, buttermilk, mantequilla derretida, vainilla y colorante rojo.",
+          "Integra los secos con movimientos envolventes sin sobrebatir y rellena las cavidades hasta el 80% con manga pastelera.",
+          "Hornea 10-12 minutos hasta que al insertar un palillo salga limpio. Desmolda tibias sobre rejilla."
+        ]
+      },
+      dona_horneada_oreo: {
+        source: "Módulo 4 • Donas Horneadas",
+        title: "Mini Donas Horneadas Cookies & Cream (Oreo)",
+        meta: "Rendimiento: 18 mini donas • Horno 175°C (10-12 min)",
+        ingredients: [
+          "200 g de harina de trigo",
+          "120 g de azúcar blanca",
+          "6 g de polvo de hornear",
+          "1 huevo + 140 ml de leche entera",
+          "45 g de mantequilla fundida",
+          "6 galletas Oreo trituradas sin relleno (incorporadas a la masa)",
+          "5 ml de extracto de vainilla"
+        ],
+        steps: [
+          "Combina los ingredientes secos junto con las galletas Oreo finamente trituradas.",
+          "Mezcla los líquidos (huevo, leche, mantequilla fundida y vainilla) y únelos a los secos.",
+          "Distribuye en el molde engrasado llenando al 80% para evitar que se cierre el agujero central.",
+          "Hornea a 175°C durante 11 minutos y decora en frío con glaseado blanco y trozos de Oreo."
+        ]
+      },
+      dona_horneada_vainilla: {
+        source: "Módulo 4 • Donas Horneadas",
+        title: "Mini Donas Horneadas Base Vainilla Premium",
+        meta: "Rendimiento: 20 mini donas • Horno 175°C (10 min)",
+        ingredients: [
+          "200 g de harina de trigo todo uso",
+          "125 g de azúcar",
+          "6 g de polvo de hornear + 1 g de sal",
+          "1 huevo + 150 ml de leche",
+          "45 g de mantequilla derretida",
+          "8 ml de esencia de vainilla pura"
+        ],
+        steps: [
+          "Tamiza todos los ingredientes secos en un recipiente amplio.",
+          "Bate el huevo con el azúcar, incorpora leche, mantequilla tibia y vainilla.",
+          "Une ambas preparaciones hasta obtener una mezcla homogénea y llena el molde al 80%.",
+          "Hornea 10 minutos a 175°C y enfría antes de glasear."
+        ]
+      },
+      mini_dona_leche_condensada: {
+        source: "Módulo 5 • Máquina Eléctrica",
+        title: "Mini Donas de Leche Condensada en Máquina Eléctrica",
+        meta: "Rendimiento: 24 mini donas • Cocción: 4 a 5 minutos",
+        ingredients: [
+          "200 g de harina de trigo",
+          "150 g de leche condensada",
+          "2 huevos medianos",
+          "80 ml de leche entera",
+          "40 g de mantequilla derretida",
+          "6 g de polvo de hornear + 5 ml de vainilla"
+        ],
+        steps: [
+          "Precalienta tu máquina eléctrica (Babycakes, Nostalgia, Dash o Wilfa) y pincela levemente con aceite o desmoldante.",
+          "Bate los huevos con la leche condensada, la leche entera, la mantequilla derretida y la vainilla.",
+          "Añade la harina tamizada con el polvo de hornear hasta lograr una masa fluida tipo cinta.",
+          "Vierte en cada cavidad al 85%, cierra la tapa y cocina de 4 a 5 minutos hasta que estén doradas."
+        ]
+      },
+      mini_dona_dulce_leche: {
+        source: "Módulo 5 • Máquina Eléctrica",
+        title: "Mini Donas de Dulce de Leche / Arequipe en Máquina",
+        meta: "Rendimiento: 22 mini donas • Cocción: 4 a 6 minutos",
+        ingredients: [
+          "190 g de harina de trigo",
+          "120 g de dulce de leche / arequipe repostero",
+          "40 g de azúcar morena",
+          "2 huevos + 100 ml de leche",
+          "35 g de mantequilla derretida",
+          "6 g de polvo de hornear"
+        ],
+        steps: [
+          "Disuelve el dulce de leche en la leche tibia junto con los huevos y el azúcar morena.",
+          "Incorpora la mantequilla fundida y luego los ingredientes secos tamizados.",
+          "Cocina en máquina eléctrica precalentada por 4 a 6 minutos y retira con palillo de madera."
+        ]
+      },
+      glaseado_fresa_espejo: {
+        source: "Módulo 6 • Decoración Profesional",
+        title: "Glaseado Sedoso de Fresa Brillo Espejo",
+        meta: "Rinde para cubrir 24-30 mini donas",
+        ingredients: [
+          "200 g de azúcar glass (impalpable) tamizada",
+          "35 ml de puré de fresa reducido o leche con esencia de fresa",
+          "15 g de mantequilla derretida (aporta brillo espejo)",
+          "1 gota de colorante rosa pastel en gel"
+        ],
+        steps: [
+          "Tamiza el azúcar glass dos veces para eliminar cualquier grumo.",
+          "Agrega el líquido poco a poco junto con la mantequilla derretida mezclando con espátula hasta obtener punto hilo denso.",
+          "Sumerge la parte superior de cada mini dona fría, deja escurrir el exceso y aplica chispas antes de que seque."
+        ]
+      },
+      glaseado_dulce_leche: {
+        source: "Módulo 6 • Decoración Profesional",
+        title: "Glaseado Cremoso de Dulce de Leche / Cajeta",
+        meta: "Rinde para cubrir 24 mini donas",
+        ingredients: [
+          "150 g de dulce de leche repostero",
+          "80 g de azúcar glass tamizada",
+          "25-35 ml de leche entera o crema de leche",
+          "10 g de mantequilla sin sal"
+        ],
+        steps: [
+          "Calienta ligeramente el dulce de leche con la leche y la mantequilla hasta aligerar.",
+          "Incorpora el azúcar glass tamizada para dar cuerpo y permitir que seque al tacto sin pegarse en la caja."
+        ]
+      },
+      glaseado_real_firme: {
+        source: "Módulo 6 • Decoración Profesional",
+        title: "Glaseado Real Firme para Trazos y Detalles",
+        meta: "Ideal para líneas decorativas y temáticas",
+        ingredients: [
+          "250 g de azúcar glass ultrafina",
+          "1 clara de huevo pasteurizada (o 10 g de merengue en polvo + 30 ml agua)",
+          "3 ml de jugo de limón fresco"
+        ],
+        steps: [
+          "Bate a velocidad media-baja hasta lograr picos suaves y brillantes.",
+          "Coloca en manga con boquilla #2 para trazar líneas finas sobre baños de chocolate."
+        ]
+      },
+      cono_trufado_dulce_leche: {
+        source: "Módulo 13 • Conos Trufados",
+        title: "Cono Trufado Gourmet de Dulce de Leche & Chocolate",
+        meta: "Rendimiento: 12 conos trufados • Conservación crocante 5 días",
+        ingredients: [
+          "12 barquillos waffle tipo cono de alta crocancia",
+          "250 g de cobertura de chocolate semiamargo",
+          "220 g de dulce de leche repostero",
+          "60 g de crema de leche (para suavizar el relleno)",
+          "Nueces picadas, granillo de chocolate o pistacho para decorar"
+        ],
+        steps: [
+          "Funde la cobertura de chocolate y vierte una cucharada dentro de cada barquillo girándolo para impermeabilizar todo el interior; deja cristalizar boca abajo.",
+          "Mezcla el dulce de leche con la crema de leche hasta obtener una trufa sedosa y rellena los conos con manga hasta 0.5 cm del borde.",
+          "Sella la boca del cono sumergiéndola en cobertura de chocolate y decora inmediatamente con toppings crocantes."
+        ]
+      },
+      cono_trufado_chocolate_oreo: {
+        source: "Módulo 13 • Conos Trufados",
+        title: "Cono Trufado Doble Chocolate & Oreo",
+        meta: "Rendimiento: 12 conos trufados",
+        ingredients: [
+          "12 conos waffle",
+          "250 g de cobertura de chocolate blanco o semiamargo",
+          "200 g de ganache de chocolate con leche",
+          "6 galletas Oreo trituradas"
+        ],
+        steps: [
+          "Impermeabiliza el interior de cada cono con cobertura fundida y deja enfriar 10 minutos.",
+          "Alterna capas de ganache cremosa y trozos de galleta Oreo dentro del barquillo.",
+          "Baña el borde superior en cobertura y reboza en polvo de Oreo."
+        ]
+      },
+      // RECETAS DE LOS BONOS
+      bono_cookies_chips: {
+        source: "Bono 1 • Galletas & Cupcakes (Bocado Extra)",
+        title: "Cookies Estilo NY con Chips de Chocolate",
+        meta: "Rendimiento: 12 galletas gruesas • Horno 180°C (11-13 min)",
+        ingredients: [
+          "220 g de harina de trigo",
+          "115 g de mantequilla fría en cubos",
+          "100 g de azúcar morena + 60 g de azúcar blanca",
+          "1 huevo frío + 5 ml de vainilla",
+          "4 g de polvo de hornear + 2 g de bicarbonato",
+          "180 g de chips de chocolate semiamargo"
+        ],
+        steps: [
+          "Crema la mantequilla fría con ambos azúcares por 2 minutos, agrega el huevo y la vainilla.",
+          "Incorpora los secos y los chips de chocolate sin sobrebatir. Forma bolas de 65 g y refrigera 30 minutos.",
+          "Hornea a 180°C durante 11-13 minutos hasta que los bordes doren y el centro siga tierno."
+        ]
+      },
+      bono_cupcakes_red_velvet: {
+        source: "Bono 1 • Galletas & Cupcakes (Bocado Extra)",
+        title: "Cupcakes Red Velvet con Frosting Cremoso",
+        meta: "Rendimiento: 12 cupcakes • Horno 175°C (18 min)",
+        ingredients: [
+          "160 g de harina de trigo + 12 g de cacao en polvo",
+          "140 g de azúcar",
+          "60 g de mantequilla pomada + 1 huevo",
+          "120 ml de buttermilk + colorante rojo en gel",
+          "150 g de queso crema frío + 80 g de azúcar glass (para frosting)"
+        ],
+        steps: [
+          "Bate mantequilla con azúcar, incorpora huevo, vainilla y colorante rojo.",
+          "Alterna los secos tamizados con el buttermilk. Llena capacillos al 70% y hornea 18 min a 175°C.",
+          "Decora en frío con frosting de queso crema usando boquilla rizada."
+        ]
+      },
+      bono_brownie_oreo: {
+        source: "Bono 2 • El Arte del Brownie",
+        title: "Brownie Fudge de Oreo con Costra Brillante",
+        meta: "Molde 20x20 cm (9-12 porciones) • Horno 175°C (24 min)",
+        ingredients: [
+          "180 g de chocolate semiamargo fundido",
+          "120 g de mantequilla sin sal",
+          "200 g de azúcar blanca + 3 huevos a temperatura ambiente",
+          "95 g de harina de trigo + 20 g de cacao puro",
+          "10 galletas Oreo troceadas"
+        ],
+        steps: [
+          "Bate los huevos con el azúcar durante 4 minutos hasta espumar (clave para la costra brillante).",
+          "Incorpora el chocolate fundido tibio con la mantequilla, luego los secos tamizados y las galletas Oreo.",
+          "Hornea a 175°C por 22-25 minutos; retira cuando el centro aún esté húmedo."
+        ]
+      },
+      bono_ny_cheesecake: {
+        source: "Bono 3 • Delicias al Horno (20 Recetas)",
+        title: "New York Cheesecake Cremoso al Horno",
+        meta: "Molde desmontable 20 cm • Horno 160°C",
+        ingredients: [
+          "180 g de galletas tipo María trituradas + 80 g de mantequilla fundida",
+          "500 g de queso crema a temperatura ambiente",
+          "140 g de azúcar + 2 huevos + 1 yema",
+          "120 ml de crema agria o crema de leche + 8 ml de vainilla"
+        ],
+        steps: [
+          "Compacta la base de galleta y mantequilla en el molde y hornea 10 minutos a 170°C.",
+          "Bate suavemente el queso crema con el azúcar, crema y huevos sin incorporar aire excesivo.",
+          "Hornea a 160°C por 45 minutos, deja enfriar dentro del horno apagado y refrigera 6 horas."
+        ]
+      }
+    };
+
+    // 5. DATOS DE LOS 4 BONOS PARA EL EXPLORADOR DE PÁGINA 2
+    const BONUS_TABS_DATA = {
+      bocado: {
+        badge: "BONO 1 • PDF 3. BOCADO EXTRA",
+        title: "Galletas & Cupcakes — Bocado Extra (10 Recetas Completas)",
+        subtitle: "Amplía tu menú con 5 galletas estilo artesanal y 5 cupcakes esponjosos listos para vender en cajas mixtas.",
+        items: [
+          { name: "1. Cookies de Chocolate Intenso", tag: "Galletas", recipeKey: "bono_cookies_chips" },
+          { name: "2. Cookies con Chips de Chocolate NY", tag: "Galletas", recipeKey: "bono_cookies_chips" },
+          { name: "3. Cookies Pepas con Dulce de Fruta", tag: "Galletas", recipeKey: "bono_cookies_chips" },
+          { name: "4. Cookies de Avena y Coco Crocantes", tag: "Galletas", recipeKey: "bono_cookies_chips" },
+          { name: "5. Galletas Navideñas Especiadas", tag: "Galletas", recipeKey: "bono_cookies_chips" },
+          { name: "6. Cupcakes de Limón Glaseados", tag: "Cupcakes", recipeKey: "bono_cupcakes_red_velvet" },
+          { name: "7. Cupcakes de Chocolate Húmedo", tag: "Cupcakes", recipeKey: "bono_cupcakes_red_velvet" },
+          { name: "8. Cupcakes de Frutos Rojos", tag: "Cupcakes", recipeKey: "bono_cupcakes_red_velvet" },
+          { name: "9. Cupcakes de Naranja Aromáticos", tag: "Cupcakes", recipeKey: "bono_cupcakes_red_velvet" },
+          { name: "10. Cupcakes Red Velvet con Frosting", tag: "Cupcakes", recipeKey: "bono_cupcakes_red_velvet" }
+        ]
+      },
+      brownie: {
+        badge: "BONO 2 • SUBCARPETA BONOS",
+        title: "El Arte del Brownie (8 Variedades Gourmet)",
+        subtitle: "Fórmulas exactas para lograr un interior húmedo tipo fudge y la clásica costra craquelada brillante.",
+        items: [
+          { name: "1. Brownie Clásico de Chocolate Intenso", tag: "Clásico", recipeKey: "bono_brownie_oreo" },
+          { name: "2. Brownie Fudge de Oreo", tag: "Top Ventas", recipeKey: "bono_brownie_oreo" },
+          { name: "3. Brownie Red Velvet Marmoleado", tag: "Gourmet", recipeKey: "bono_brownie_oreo" },
+          { name: "4. Brownie Relleno de Nutella", tag: "Top Ventas", recipeKey: "bono_brownie_oreo" },
+          { name: "5. Brownie Menta y Chocolate", tag: "Especial", recipeKey: "bono_brownie_oreo" },
+          { name: "6. Brownie Avellanas y Caramelo Salado", tag: "Gourmet", recipeKey: "bono_brownie_oreo" },
+          { name: "7. Brownie Chocolate Blanco y Frambuesas", tag: "Frutal", recipeKey: "bono_brownie_oreo" },
+          { name: "8. Brownie Café Colombiano y Nuez", tag: "Gourmet", recipeKey: "bono_brownie_oreo" }
+        ]
+      },
+      delicias: {
+        badge: "BONO 3 • SUBCARPETA BONOS",
+        title: "Delicias al Horno (20 Recetas de Pastelería Internacional)",
+        subtitle: "20 postres clásicos y modernos para complementar tus mesas dulces y pedidos bajo encargo.",
+        items: [
+          { name: "01. Tarta de Manzana Clásica", tag: "Tartas", recipeKey: "bono_ny_cheesecake" },
+          { name: "02. Lemon Pie con Merengue", tag: "Tartas", recipeKey: "bono_ny_cheesecake" },
+          { name: "03. Churros Caseros Crocantes", tag: "Clásicos", recipeKey: "bono_ny_cheesecake" },
+          { name: "04. New York Cheesecake Cremoso", tag: "Top Ventas", recipeKey: "bono_ny_cheesecake" },
+          { name: "05. Macarons de Almendra", tag: "Fina", recipeKey: "bono_ny_cheesecake" },
+          { name: "06. Rollos de Canela Glaseados", tag: "Bollería", recipeKey: "bono_ny_cheesecake" },
+          { name: "07. Tarta de Zanahoria y Nuez", tag: "Tartas", recipeKey: "bono_ny_cheesecake" },
+          { name: "08. Mini Cheesecakes Individuales", tag: "Eventos", recipeKey: "bono_ny_cheesecake" },
+          { name: "09. Éclairs Rellenos de Crema", tag: "Francesa", recipeKey: "bono_ny_cheesecake" },
+          { name: "10. Tarta Sacher de Chocolate", tag: "Tartas", recipeKey: "bono_ny_cheesecake" },
+          { name: "11. Pastel Tres Leches", tag: "Clásicos", recipeKey: "bono_ny_cheesecake" },
+          { name: "12. Baklava Crujiente de Nueces", tag: "Especial", recipeKey: "bono_ny_cheesecake" },
+          { name: "13. Donuts Glaseados Tradicionales", tag: "Donas", recipeKey: "bono_ny_cheesecake" },
+          { name: "14. Profiteroles con Chocolate", tag: "Francesa", recipeKey: "bono_ny_cheesecake" },
+          { name: "15. Mousse de Maracuyá", tag: "Frutal", recipeKey: "bono_ny_cheesecake" },
+          { name: "16. Pavlova de Frutos Rojos", tag: "Fina", recipeKey: "bono_ny_cheesecake" },
+          { name: "17. Bizcocho de Arándanos", tag: "Horneados", recipeKey: "bono_ny_cheesecake" },
+          { name: "18. Magdalenas de Naranja", tag: "Horneados", recipeKey: "bono_ny_cheesecake" },
+          { name: "19. Pionono Relleno", tag: "Clásicos", recipeKey: "bono_ny_cheesecake" },
+          { name: "20. Alfajor de Café", tag: "Gourmet", recipeKey: "bono_ny_cheesecake" }
+        ]
+      }
+    };
+
+    // 6. DATOS DE LOS 3 VIDEOS DE REFERENCIA (CON ARCHIVOS LOCALES REALES)
+    const DEFAULT_VIDEOS = [
+      {
+        tag: "VIDEO 1.MP4 • MÓDULOS 4 Y 5",
+        title: "Masa y Horneado Perfecto",
+        desc: "Observa el punto exacto de mezcla, el llenado al 80-85% en máquina eléctrica y el horneado uniforme sin resequedad.",
+        poster: "assets/hero-donas.png",
+        localSrc: "assets/video-1.mp4",
+        url: "",
+        steps: [
+          "01. Tamiza los ingredientes secos e integra los líquidos hasta lograr fluidez tipo cinta.",
+          "02. Precalienta la máquina eléctrica (Babycakes / Nostalgia / Dash) y llena cada cavidad al 85%.",
+          "03. Cocina de 4 a 6 minutos hasta dorar parejo y deja enfriar sobre rejilla antes de glasear."
+        ]
+      },
+      {
+        tag: "VIDEO 2.MP4 • MÓDULO 6",
+        title: "Glaseados Espejo y Decoración Pro",
+        desc: "Aprende la densidad exacta del glaseado sedoso, el baño de chocolate y la aplicación de toppings sin que se escurran.",
+        poster: "assets/caja-deluxe.png",
+        localSrc: "assets/video-2.mp4",
+        url: "",
+        steps: [
+          "01. Ajusta el glaseado con azúcar glass tamizada y mantequilla derretida para brillo espejo.",
+          "02. Sumerge la cara superior de cada mini dona y gira suavemente para cortar el exceso.",
+          "03. Decora con chispas, Oreo triturada o hilos de chocolate antes de que cristalice."
+        ]
+      },
+      {
+        tag: "VIDEO 3.MP4 • MÓDULO 13",
+        title: "Armado y Relleno de Conos Trufados",
+        desc: "Técnica completa para impermeabilizar el barquillo waffle, dosificar rellenos cremosos y conservar su crocancia.",
+        poster: "assets/vitrina-bocado.png",
+        localSrc: "assets/video-3.mp4",
+        url: "",
+        steps: [
+          "01. Cubre el interior del barquillo waffle con cobertura fundida y deja cristalizar boca abajo.",
+          "02. Rellena con trufa cremosa de dulce de leche, chocolate o frutos rojos usando manga.",
+          "03. Sella la boca del cono en cobertura y aplica toppings crocantes."
+        ]
+      }
+    ];
+
+    let SAMPLE_VIDEOS = JSON.parse(localStorage.getItem(STORAGE_KEY_VIDEOS) || "null") || DEFAULT_VIDEOS;
+
+    // 7. ANNOUNCEMENT BAR ROTATIVA
+    const ANNOUNCEMENTS = [
+      "75% OFF HOY • DE $60.000 A SOLO $15.000 COP",
+      "ACCESO INMEDIATO • PAGO ÚNICO DE POR VIDA",
+      "INCLUYE 4 BONOS GRATIS + CALCULADORA EXCEL"
+    ];
+    let announcementIdx = 0;
+
+    function startAnnouncementRotation() {
+      const el = document.getElementById('announcement-text');
+      if (!el) return;
+      setInterval(() => {
+        announcementIdx = (announcementIdx + 1) % ANNOUNCEMENTS.length;
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.textContent = ANNOUNCEMENTS[announcementIdx];
+          el.style.opacity = '1';
+        }, 260);
+      }, 4200);
+    }
+
+    // 8. NAVEGACIÓN ENTRE LAS 2 PÁGINAS
+    function switchPage(pageName) {
+      const homeView = document.getElementById('page-home');
+      const syllabusView = document.getElementById('page-syllabus');
+
+      const dHome = document.getElementById('nav-desktop-home');
+      const dSyl = document.getElementById('nav-desktop-syllabus');
+      const mHome = document.getElementById('nav-mobile-home');
+      const mSyl = document.getElementById('nav-mobile-syllabus');
+
+      if (pageName === 'syllabus') {
+        homeView.classList.add('hidden');
+        syllabusView.classList.remove('hidden');
+
+        dSyl.classList.add('text-obsidian', 'border-obsidian');
+        dSyl.classList.remove('text-neutral-500', 'border-transparent');
+        dHome.classList.remove('text-obsidian', 'border-obsidian');
+        dHome.classList.add('text-neutral-500', 'border-transparent');
+
+        mSyl.classList.add('bg-obsidian', 'text-white');
+        mSyl.classList.remove('bg-white', 'text-neutral-700', 'border', 'border-stoneLine');
+        mHome.classList.remove('bg-obsidian', 'text-white');
+        mHome.classList.add('bg-white', 'text-neutral-700', 'border', 'border-stoneLine');
+      } else {
+        syllabusView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+
+        dHome.classList.add('text-obsidian', 'border-obsidian');
+        dHome.classList.remove('text-neutral-500', 'border-transparent');
+        dSyl.classList.remove('text-obsidian', 'border-obsidian');
+        dSyl.classList.add('text-neutral-500', 'border-transparent');
+
+        mHome.classList.add('bg-obsidian', 'text-white');
+        mHome.classList.remove('bg-white', 'text-neutral-700', 'border', 'border-stoneLine');
+        mSyl.classList.remove('bg-obsidian', 'text-white');
+        mSyl.classList.add('bg-white', 'text-neutral-700', 'border', 'border-stoneLine');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSection(sectionId) {
+      const homeView = document.getElementById('page-home');
+      if (homeView.classList.contains('hidden')) {
+        switchPage('home');
+        setTimeout(() => {
+          const target = document.getElementById(sectionId);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        const target = document.getElementById(sectionId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function openQuickSearch() {
+      switchPage('syllabus');
+      setTimeout(() => {
+        const input = document.getElementById('module-search-input');
+        if (input) {
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          input.focus();
+        }
+      }, 150);
+    }
+
+    // 9. RENDERIZADO, BÚSQUEDA Y FILTRO DE LOS 13 MÓDULOS
+    let currentCategory = 'ALL';
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-obsidian', 'text-white');
+          btn.classList.remove('bg-white', 'text-neutral-600', 'border', 'border-stoneLine');
+        } else {
+          btn.classList.remove('bg-obsidian', 'text-white');
+          btn.classList.add('bg-white', 'text-neutral-600', 'border', 'border-stoneLine');
+        }
+      });
+      filterModules();
+    }
+
+    function filterModules() {
+      const query = (document.getElementById('module-search-input')?.value || '').toLowerCase().trim();
+      const filtered = SYLLABUS_MODULES.filter(mod => {
+        const matchesCat = currentCategory === 'ALL' || mod.category === currentCategory;
+        const haystack = `${mod.title} ${mod.summary} ${mod.bullets.join(' ')}`.toLowerCase();
+        const matchesText = !query || haystack.includes(query);
+        return matchesCat && matchesText;
+      });
+      renderSyllabusAccordion(filtered, Boolean(query));
+    }
+
+    function renderSyllabusAccordion(list = SYLLABUS_MODULES, autoOpen = false) {
+      const container = document.getElementById('syllabus-accordion');
+      if (!container) return;
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="py-10 text-center space-y-2">
+            <p class="text-sm font-bold text-obsidian">No encontramos módulos con ese término.</p>
+            <button onclick="document.getElementById('module-search-input').value=''; setCategoryFilter('ALL');" class="text-xs font-bold uppercase underline text-cocoa">
+              Mostrar los 13 módulos completos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((mod) => `
+        <div class="accordion-item ${autoOpen ? 'open' : ''} py-5 cursor-pointer group" onclick="toggleAccordion(this)">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <span class="font-serif italic text-lg text-cocoa pt-0.5 shrink-0">${mod.num}.</span>
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseMuted mb-0.5">
+                  ${mod.category}
+                </span>
+                <h3 class="text-sm sm:text-base font-bold text-obsidian group-hover:text-cocoa transition-colors leading-snug">
+                  Módulo ${parseInt(mod.num, 10)}: ${mod.title}
+                </h3>
+              </div>
+            </div>
+            <span class="accordion-plus text-xl font-light text-obsidian transition-transform duration-300 shrink-0 leading-none">
+              +
+            </span>
+          </div>
+
+          <div class="accordion-body" onclick="event.stopPropagation()">
+            <div class="pt-4 pl-7 space-y-3">
+              <p class="text-xs sm:text-sm font-medium text-neutral-700">${mod.summary}</p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-neutral-600 list-disc pl-4">
+                ${mod.bullets.map(b => `<li>${b}</li>`).join('')}
+              </ul>
+              ${mod.recipes && mod.recipes.length ? `
+                <div class="pt-2 flex flex-wrap gap-2">
+                  ${mod.recipes.map(rKey => {
+                    const rec = REAL_RECIPES[rKey];
+                    return rec ? `
+                      <button
+                        onclick="openRecipeModal('${rKey}')"
+                        class="inline-flex items-center gap-1.5 bg-sand hover:bg-blush/60 border border-stoneLine text-obsidian text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-full transition-colors">
+                        📄 Leer Receta: ${rec.title}
+                      </button>
+                    ` : '';
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(el) {
+      el.classList.toggle('open');
+    }
+
+    let modulesExpanded = false;
+    function toggleAllModules() {
+      modulesExpanded = !modulesExpanded;
+      document.querySelectorAll('#syllabus-accordion .accordion-item').forEach(item => {
+        if (modulesExpanded) item.classList.add('open');
+        else item.classList.remove('open');
+      });
+      const btn = document.getElementById('btn-expand-all');
+      if (btn) btn.textContent = modulesExpanded ? 'Contraer todos' : 'Expandir todos';
+    }
+
+    // 10. EXPLORADOR DE LOS 4 BONOS + SIMULADOR INTERACTIVO DE CALCULADORA EXCEL
+    function openBonusPreviewModal(tabKey) {
+      switchPage('syllabus');
+      switchBonusTab(tabKey);
+      setTimeout(() => {
+        const el = document.getElementById('aula-bonos');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+
+    function switchBonusTab(tabKey) {
+      document.querySelectorAll('.bonus-tab').forEach(btn => {
+        if (btn.id === `btab-${tabKey}`) {
+          btn.classList.add('bg-obsidian', 'text-white');
+          btn.classList.remove('bg-white', 'text-obsidian', 'border', 'border-stoneLine');
+        } else {
+          btn.classList.remove('bg-obsidian', 'text-white');
+          btn.classList.add('bg-white', 'text-obsidian', 'border', 'border-stoneLine');
+        }
+      });
+
+      const panel = document.getElementById('bonus-showcase-panel');
+      if (!panel) return;
+
+      if (tabKey === 'excel') {
+        panel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest bg-blush text-obsidian px-3 py-1 rounded-full">
+                BONO 4 • 5. CALCULADORA DE PRECIOS.XLSX
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold uppercase text-obsidian">
+                Simulador Interactivo de Costos &amp; Márgenes
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                Prueba aquí mismo la lógica de nuestra plantilla de Excel incluida gratis. Ajusta tus costos de insumos, empaque y porcentaje de ganancia para calcular el precio exacto de venta.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-obsidian block mb-1">Costo Ingredientes Lote ($ COP)</label>
+                  <input id="calc-ingredients" type="number" value="8500" oninput="recalculateExcelSim()" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-sm font-bold text-obsidian" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-obsidian block mb-1">Costo Caja + Toppings ($ COP)</label>
+                  <input id="calc-packaging" type="number" value="3200" oninput="recalculateExcelSim()" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-sm font-bold text-obsidian" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-obsidian block mb-1">Unidades por Caja</label>
+                  <input id="calc-units" type="number" value="12" min="1" oninput="recalculateExcelSim()" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-sm font-bold text-obsidian" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-obsidian block mb-1">Margen de Ganancia Deseado (%)</label>
+                  <input id="calc-margin" type="number" value="55" min="10" max="90" oninput="recalculateExcelSim()" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneLine text-sm font-bold text-obsidian" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-sand rounded-3xl border border-stoneLine p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-stoneLine pb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-obsidian">Resultado Automático en Tiempo Real</span>
+                <span class="text-[11px] font-bold text-emerald-700">✓ Fórmula Módulo 10</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-stoneLine">
+                  <span class="text-[10px] font-bold uppercase text-neutral-400 block">Costo Total Caja</span>
+                  <span id="res-total-cost" class="text-xl font-extrabold text-obsidian mt-1 block">$11.700</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-stoneLine">
+                  <span class="text-[10px] font-bold uppercase text-neutral-400 block">Costo por Unidad</span>
+                  <span id="res-unit-cost" class="text-xl font-extrabold text-obsidian mt-1 block">$975</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-stoneLine">
+                  <span class="text-[10px] font-bold uppercase text-roseMuted block">Precio Venta Sugerido</span>
+                  <span id="res-sale-price" class="text-2xl font-extrabold text-cocoa mt-1 block">$26.000</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-stoneLine">
+                  <span class="text-[10px] font-bold uppercase text-emerald-700 block">Ganancia Neta / Caja</span>
+                  <span id="res-net-profit" class="text-2xl font-extrabold text-emerald-700 mt-1 block">+$14.300</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-neutral-500">
+                Con la venta de solo <strong>2 cajas</strong> recuperas la inversión total de <strong>$15.000 COP</strong> del curso completo.
+              </p>
+            </div>
+          </div>
+        `;
+        recalculateExcelSim();
+        return;
+      }
+
+      const data = BONUS_TABS_DATA[tabKey];
+      if (!data) return;
+
+      panel.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-stoneLine">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest bg-blush text-obsidian px-3 py-1 rounded-full">
+                ${data.badge}
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold uppercase text-obsidian mt-2">
+                ${data.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 mt-1">${data.subtitle}</p>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 shrink-0">
+              Incluido Gratis en tu compra de $15.000 COP
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${data.items.map(item => `
+              <div onclick="openRecipeModal('${item.recipeKey}')" class="cursor-pointer group bg-sand hover:bg-white rounded-2xl p-4 border border-stoneLine hover:border-obsidian transition-all flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-roseMuted block mb-1">${item.tag}</span>
+                  <h4 class="text-xs sm:text-sm font-extrabold text-obsidian group-hover:text-cocoa leading-snug">
+                    ${item.name}
+                  </h4>
+                </div>
+                <span class="mt-3 text-[11px] font-bold text-obsidian underline underline-offset-4">
+                  Abrir ficha técnica →
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function recalculateExcelSim() {
+      const ing = parseFloat(document.getElementById('calc-ingredients')?.value) || 0;
+      const pkg = parseFloat(document.getElementById('calc-packaging')?.value) || 0;
+      const units = Math.max(1, parseFloat(document.getElementById('calc-units')?.value) || 1);
+      const margin = Math.min(90, Math.max(1, parseFloat(document.getElementById('calc-margin')?.value) || 40));
+
+      const totalCost = ing + pkg;
+      const unitCost = Math.round(totalCost / units);
+      const salePrice = Math.round((totalCost / (1 - margin / 100)) / 100) * 100;
+      const netProfit = salePrice - totalCost;
+
+      const fmt = (n) => '$' + n.toLocaleString('es-CO');
+      if (document.getElementById('res-total-cost')) {
+        document.getElementById('res-total-cost').textContent = fmt(totalCost);
+        document.getElementById('res-unit-cost').textContent = fmt(unitCost);
+        document.getElementById('res-sale-price').textContent = fmt(salePrice);
+        document.getElementById('res-net-profit').textContent = '+' + fmt(netProfit);
+      }
+    }
+
+    // 11. MODAL DE RECETA INDIVIDUAL
+    function openRecipeModal(recipeKey) {
+      const rec = REAL_RECIPES[recipeKey];
+      if (!rec) return;
+
+      document.getElementById('rmodal-source').textContent = rec.source;
+      document.getElementById('rmodal-title').textContent = rec.title;
+      document.getElementById('rmodal-meta').textContent = rec.meta;
+
+      document.getElementById('rmodal-ingredients').innerHTML = rec.ingredients
+        .map(ing => `<li class="flex items-start gap-2"><span class="text-cocoa font-bold">•</span><span>${ing}</span></li>`)
+        .join('');
+
+      document.getElementById('rmodal-steps').innerHTML = rec.steps
+        .map(st => `<li>${st}</li>`)
+        .join('');
+
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRecipeModal() {
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 12. COMPARADOR INTERACTIVO ANTES / DESPUÉS
+    function initBeforeAfterSlider() {
+      const slider = document.getElementById('ba-slider');
+      const clipLayer = document.getElementById('ba-before-clip');
+      const divider = document.getElementById('ba-divider');
+      if (!slider || !clipLayer || !divider) return;
+
+      let isDragging = false;
+      function updatePosition(clientX) {
+        const rect = slider.getBoundingClientRect();
+        let percent = ((clientX - rect.left) / rect.width) * 100;
+        percent = Math.max(5, Math.min(95, percent));
+        clipLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+        divider.style.left = `${percent}%`;
+      }
+
+      slider.addEventListener('mousedown', (e) => { isDragging = true; updatePosition(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (isDragging) updatePosition(e.clientX); });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      slider.addEventListener('touchstart', (e) => { isDragging = true; if (e.touches[0]) updatePosition(e.touches[0].clientX); }, { passive: true });
+      slider.addEventListener('touchmove', (e) => { if (isDragging && e.touches[0]) updatePosition(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => { isDragging = false; });
+    }
+
+    // 13. VIDEOS DE REFERENCIA Y REPRODUCTOR MODAL
+    function parseEmbedVideoUrl(rawUrl) {
+      if (!rawUrl) return "";
+      const driveMatch = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      const ytMatch = rawUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
+      }
+      return rawUrl;
+    }
+
+    function openVideoModal(index) {
+      const video = SAMPLE_VIDEOS[index];
+      if (!video) return;
+
+      document.getElementById('vmodal-tag').textContent = video.tag;
+      document.getElementById('vmodal-title').textContent = video.title;
+      document.getElementById('vmodal-desc').textContent = video.desc;
+
+      const stage = document.getElementById('vmodal-stage');
+      if (video.url) {
+        const embedSrc = parseEmbedVideoUrl(video.url);
+        stage.innerHTML = `<iframe src="${embedSrc}" class="w-full aspect-video border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      } else if (video.localSrc) {
+        stage.innerHTML = `
+          <video
+            src="${video.localSrc}"
+            poster="${video.poster}"
+            controls
+            autoplay
+            playsinline
+            class="max-h-[60vh] w-full object-contain bg-black">
+          </video>
+        `;
+      } else {
+        stage.innerHTML = `
+          <img src="${video.poster}" onerror="this.onerror=null;this.src=generateDeluxeHeroSVG();" class="w-full h-full object-cover opacity-35" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/45 p-5 sm:p-7 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between">
+              <span class="bg-blush text-obsidian text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                GUÍA DEL ARCHIVO DRIVE
+              </span>
+              <span class="text-xs text-neutral-300 font-medium">Incluido en el acceso completo</span>
+            </div>
+            <div class="space-y-2 my-auto">
+              <p class="font-serif italic text-base text-blush">Secuencia paso a paso en este video:</p>
+              ${video.steps.map(step => `
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium">
+                  ${step}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      document.getElementById('vmodal-stage').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openVideoConfigModal() {
+      SAMPLE_VIDEOS.forEach((v, idx) => {
+        const input = document.getElementById(`input-vid-${idx}`);
+        if (input) input.value = v.url || "";
+      });
+      const modal = document.getElementById('video-config-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoConfigModal() {
+      const modal = document.getElementById('video-config-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveVideoLinks() {
+      [0, 1, 2].forEach((idx) => {
+        const val = document.getElementById(`input-vid-${idx}`).value.trim();
+        SAMPLE_VIDEOS[idx].url = val;
+      });
+      localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(SAMPLE_VIDEOS));
+      closeVideoConfigModal();
+    }
+
+    // 14. GESTIÓN DEL DRAWER DE BOLSA Y CHECKOUT DIRECTO ($15.000 COP)
+    function openCartDrawer() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    function handleDirectPurchase() {
+      if (PAYMENT_LINK && PAYMENT_LINK.trim() !== "") {
+        window.open(PAYMENT_LINK, '_blank', 'noopener,noreferrer');
+      } else {
+        openCartDrawer();
+      }
+    }
+
+    function proceedToCheckout() {
+      if (PAYMENT_LINK && PAYMENT_LINK.trim() !== "") {
+        window.open(PAYMENT_LINK, '_blank', 'noopener,noreferrer');
+      } else {
+        closeCartDrawer();
+        openPaymentConfigModal();
+      }
+    }
+
+    function openPaymentConfigModal() {
+      const input = document.getElementById('payment-link-input');
+      if (input && PAYMENT_LINK) input.value = PAYMENT_LINK;
+      const modal = document.getElementById('payment-config-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentConfigModal() {
+      const modal = document.getElementById('payment-config-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAndRedirectPayment() {
+      const input = document.getElementById('payment-link-input');
+      const raw = input.value.trim();
+      if (!raw) {
+        input.focus();
+        return;
+      }
+      const formattedUrl = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+      PAYMENT_LINK = formattedUrl;
+      localStorage.setItem(STORAGE_KEY_PAYMENT, formattedUrl);
+
+      const feedback = document.getElementById('payment-saved-msg');
+      feedback.classList.remove('hidden');
+
+      setTimeout(() => {
+        feedback.classList.add('hidden');
+        closePaymentConfigModal();
+        window.open(PAYMENT_LINK, '_blank', 'noopener,noreferrer');
+      }, 900);
+    }
+
+    // Cerrar modales y drawer con la tecla Escape
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeRecipeModal();
+        closeVideoModal();
+        closeVideoConfigModal();
+        closePaymentConfigModal();
+        closeCartDrawer();
+      }
+    });
+
+    // INICIALIZACIÓN COMPLETA
+    window.addEventListener('DOMContentLoaded', () => {
+      startAnnouncementRotation();
+      initBeforeAfterSlider();
+      renderSyllabusAccordion();
+      switchBonusTab('bocado');
+    });
+  </script>
+</body>
+</html>
